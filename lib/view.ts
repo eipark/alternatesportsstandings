@@ -1,5 +1,7 @@
 import { getLeague } from "./leagues";
 import { parseSystem } from "./systems";
+import { cardTail, type CardFormat } from "./cardUrl";
+export { parseCardTail } from "./cardUrl";
 
 export type View = { kind: "scope"; scope: string } | { kind: "team"; team: string };
 
@@ -22,9 +24,7 @@ export function viewPath(league: string, system: string, v: View) {
   return v.scope === "league" ? `/${league}/${system}` : `/${league}/${system}/${v.scope}`;
 }
 
-export function cardPath(league: string, system: string, v: View, format: "og" | "post" | "story", download = false) {
-  const q = new URLSearchParams({ format });
-  if (download) q.set("download", "1");
+export function cardPath(league: string, system: string, v: View, format: CardFormat, download = false, ver?: string) {
   const p = v.kind === "team" ? `team/${v.team.toLowerCase()}` : v.scope;
-  return `/api/card/${league}/${system}/${p}?${q}`;
+  return `/api/card/${league}/${system}/${p}/${cardTail(format, download, ver)}`;
 }

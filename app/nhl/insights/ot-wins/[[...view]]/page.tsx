@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!v) return {};
   const title = v.team ? `${seasonLabel(v.team.year)} ${v.team.name}: real or fool's gold?` : TITLE;
   const description = v.team ? teamCaption(v.team) : DESC;
-  const image = `${otCardPath({ team: v.team }, "og")}&v=${imageVersion()}`;
+  const image = otCardPath({ team: v.team }, "og", false, imageVersion());
   return {
     title, description,
     openGraph: { title, description, images: [{ url: image, width: 1200, height: 630 }] },
@@ -93,7 +93,7 @@ export default async function Page({ params }: Props) {
             </nav>
           </div>
           <p className="verdict"><b>{vd.lead}</b> {vd.text}</p>
-          <ShareBar path={path} caption={team ? teamCaption(team) : VERDICT_CAPTION} imagePath={otCardPath({ team }, "post")} downloadPath={otCardPath({ team }, "post", true)} />
+          <ShareBar path={path} caption={team ? teamCaption(team) : VERDICT_CAPTION} imagePath={otCardPath({ team }, "post", false, imageVersion())} downloadPath={otCardPath({ team }, "post", true, imageVersion())} />
         </div>
       </header>
 
@@ -110,7 +110,7 @@ export default async function Page({ params }: Props) {
                 {isFoolsGold(team) && <p className="sub">Fool&apos;s gold suspect: top 8 in points with 30%+ of wins after regulation.</p>}
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="card" src={otCardPath({ team }, "post")} alt={`${team.name} share card`} width={1080} height={1350} />
+              <img className="card" src={otCardPath({ team }, "post", false, imageVersion())} alt={`${team.name} share card`} width={1080} height={1350} />
             </section>
           )}
 
