@@ -12,10 +12,10 @@ export type Logos = Record<string, string>;
 export const SIZES = { og: [1200, 630], post: [1080, 1350], story: [1080, 1920] } as const;
 export type Format = keyof typeof SIZES;
 
-/* Scoreboard theme: dot-matrix display type (Doto) and mono text (JetBrains Mono) on black, amber LEDs. */
+/* Scoreboard theme: dot-matrix display type (Doto) and Inter text on black, amber LEDs. */
 export const C = { bg: BRAND.bg, ice: BRAND.ink, mute: BRAND.mute, up: BRAND.up, down: BRAND.down, flat: "#4a4a50", hi: BRAND.hi, rule: BRAND.line, band: "rgba(255,255,255,0.045)", upSoft: "#c4ffbc", downSoft: "#ffb59a" };
 export const D = "Doto";
-export const M = "JetBrains Mono";
+export const M = "Inter";
 /** Doto is a wide, monospaced dot face (0.6em per glyph vs Barlow Condensed's 0.43), so display sizes are scaled by K. */
 export const K = 0.72;
 

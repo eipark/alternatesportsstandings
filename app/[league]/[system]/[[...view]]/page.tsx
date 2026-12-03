@@ -150,8 +150,8 @@ export default async function Page({ params }: Props) {
                 <tbody>
                   {(team ? standings(data, system.w, "league") : rows).map((t) => (
                     <tr key={t.ab} className={team?.ab === t.ab ? "hl" : undefined}>
-                      <td>{t.rankAlt}</td>
-                      <td className="tm"><Link href={teamHref(t.ab)}><Logo team={t} h={22} />{t.name}</Link>{t.inAlt && <span className="pin" title="Playoff spot">P</span>}</td>
+                      <td className={t.inAlt ? "inpo" : undefined} title={t.inAlt ? "Playoff spot" : undefined}>{t.rankAlt}</td>
+                      <td className="tm"><Link href={teamHref(t.ab)}><Logo team={t} h={22} />{t.name}</Link></td>
                       <td className="hide-s">{t.gp}</td><td>{t.o.rw}</td><td>{t.o.otw + t.o.sow}</td><td>{t.o.otl + t.o.sol}</td><td className="hide-s">{t.o.rl}</td>
                       <td className="big">{t.alt}</td><td>{t.actual}</td>
                       <td className={`d ${t.delta > 0 ? "up" : t.delta < 0 ? "down" : "flat"}`}>{t.delta ? `${t.delta > 0 ? "▲" : "▼"}${Math.abs(t.delta)}` : "–"}</td>
@@ -161,7 +161,7 @@ export default async function Page({ params }: Props) {
               </table>
             </div>
             <p className="note">
-              Data: {data.live ? "NHL standings API" : "standings snapshot"}. Ties broken by games played, regulation wins, then goal differential. P marks a playoff spot under {system.name} using the NHL format: top 3 in each division plus 2 wild cards per conference.
+              Data: {data.live ? "NHL standings API" : "standings snapshot"}. Ties broken by games played, regulation wins, then goal differential. A green bar beside the rank marks a playoff spot under {system.name} using the NHL format: top 3 in each division plus 2 wild cards per conference.
             </p>
           </section>
         </div>

@@ -30,7 +30,7 @@
 .ot .sec{margin-top:40px}
 .ot .fig{position:relative}
 .ot .fig svg{position:absolute;inset:0}
-.ot .fig text{font-family:var(--f-text),monospace;font-weight:500;font-size:12px;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.ot .fig text{font-family:var(--f-num),monospace;font-weight:500;font-size:12px;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
 .ot .fig .ax text{fill:var(--mute);font-size:11px}
 .ot .fig .dot{cursor:pointer}
 .ot .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.35;padding:8px 10px;border-radius:8px;max-width:240px;z-index:2}
