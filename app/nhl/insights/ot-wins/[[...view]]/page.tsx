@@ -78,9 +78,6 @@ export default async function Page({ params }: Props) {
         <div className="wrap">
           <div className="masthead">
             <Brand />
-            <div className="mh-r">
-              <ShareBar path={path} caption={team ? teamCaption(team) : VERDICT_CAPTION} imagePath={otCardPath({ team }, "post")} downloadPath={otCardPath({ team }, "post", true)} />
-            </div>
           </div>
           <p className="crumb"><Link href="/nhl/3-2-1-0">Alternate standings</Link> / Insights</p>
           <div className="top">
@@ -95,6 +92,7 @@ export default async function Page({ params }: Props) {
             </nav>
           </div>
           <p className="verdict"><b>{vd.lead}</b> {vd.text}</p>
+          <ShareBar path={path} caption={team ? teamCaption(team) : VERDICT_CAPTION} imagePath={otCardPath({ team }, "post")} downloadPath={otCardPath({ team }, "post", true)} />
         </div>
       </header>
 
