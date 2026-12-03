@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { combine, lastDays, summarizeDay, toStored, type StoredEvent } from "@/lib/analytics/events";
+import { combine, isBot, lastDays, summarizeDay, toStored, type StoredEvent } from "@/lib/analytics/events";
 import { statsAllowed } from "@/lib/analytics/auth";
 
 const UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari/604.1";
@@ -8,7 +8,7 @@ const DESK = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) Chrome/131.0 Safari/5
 describe("toStored", () => {
   it("keeps a valid page view and fills in device and country", () => {
     const ev = toStored({ e: "pageview", p: "/nhl/3-2-1-0", v: "abc", r: "www.reddit.com", u: "X" }, { ua: UA, country: "ca", now: new Date("2026-12-03T12:00:00Z") });
-    expect(ev).toEqual({ t: "2026-12-03T12:00:00.000Z", e: "pageview", p: "/nhl/3-2-1-0", v: "abc", r: "reddit.com", u: "x", c: "CA", d: "mobile" });
+    expect(ev).toEqual({ t: "2026-12-03T12:00:00.000Z", e: "pageview", p: "/nhl/3-2-1-0", v: "abc", r: "reddit.com", u: "x", c: "CA", d: "mobile", a: UA });
   });
   it("drops bots, unknown events and bad paths", () => {
     expect(toStored({ e: "pageview", p: "/", v: "a" }, { ua: "Twitterbot/1.0" })).toBeNull();
@@ -60,5 +60,25 @@ describe("statsAllowed", () => {
     expect(statsAllowed("s3cret")).toBe(true);
     expect(statsAllowed("nope")).toBe(false);
     expect(statsAllowed(null)).toBe(false);
+  });
+});
+
+describe("isBot", () => {
+  it("passes current browsers", () => {
+    expect(isBot(UA)).toBe(false);
+    expect(isBot(DESK)).toBe(false);
+    expect(isBot("Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0")).toBe(false);
+  });
+  it("catches crawlers, previews, scripts and stale Chrome", () => {
+    for (const ua of [
+      "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
+      "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; BingPreview/1.0b) Chrome/116.0 Safari/537.36",
+      "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36 (compatible; Google-InspectionTool/1.0;)",
+      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 HeadlessChrome/131.0 Safari/537.36",
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/79.0.3945.88 Safari/537.36",
+      "python-requests/2.32",
+      "okhttp/4.12",
+      "",
+    ]) expect(isBot(ua), ua).toBe(true);
   });
 });
