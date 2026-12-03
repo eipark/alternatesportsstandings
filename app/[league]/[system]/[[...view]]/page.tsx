@@ -82,6 +82,7 @@ export default async function Page({ params }: Props) {
             {league.scopes.map((sc) => (
               <Link key={sc.id} className="chip" aria-pressed={view.kind === "scope" && view.scope === sc.id} href={viewPath(league.id, system.slug, { kind: "scope", scope: sc.id })} scroll={false}>{sc.name}</Link>
             ))}
+            {league.id === "nhl" && <Link className="chip" href="/nhl/insights/ot-wins" style={{ marginLeft: "auto" }}>Do OT wins matter in the playoffs? →</Link>}
           </nav>
           <ShareBar path={path} caption={cap} imagePath={cardPath(league.id, system.slug, view, "post")} downloadPath={cardPath(league.id, system.slug, view, "post", true)} />
         </div>
