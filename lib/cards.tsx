@@ -4,8 +4,8 @@ import type React from "react";
 import type { LeagueData } from "./types";
 import type { PointSystem } from "./systems";
 import { movers, ord, standings, type Row } from "./standings";
-import type { View } from "./view";
-import { WORDS, BRAND } from "./brand";
+import { viewPath, type View } from "./view";
+import { WORDS, BRAND, SITE_HOST } from "./brand";
 
 export type Logos = Record<string, string>;
 
@@ -31,9 +31,9 @@ export function LedStrip({ w }: { w: number }) {
   );
 }
 
-/** Footer brand: the wordmark with its initials lit up. */
-export function BrandTag({ after, size = 24 }: { after?: string; size?: number }) {
-  return (
+/** Footer brand: the wordmark with its initials lit up, and the page's link under it. */
+export function BrandTag({ after, size = 24, path }: { after?: string; size?: number; path?: string }) {
+  const mark = (
     <div style={{ display: "flex", alignItems: "center" }}>
       {after ? <span style={{ color: C.mute, marginRight: 22 }}>{after}</span> : null}
       {WORDS.map((w, i) => (
@@ -42,6 +42,23 @@ export function BrandTag({ after, size = 24 }: { after?: string; size?: number }
           <span>{w.rest.toUpperCase()}</span>
         </div>
       ))}
+    </div>
+  );
+  if (path === undefined) return mark;
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 6 }}>
+      {mark}
+      <SiteLink path={path} size={Math.round(size * 0.85)} />
+    </div>
+  );
+}
+
+/** "alternatesportsstandings.com/nhl/3-2-1-0" with the host in ink and the path in amber. */
+export function SiteLink({ path, size = 20 }: { path: string; size?: number }) {
+  return (
+    <div style={{ display: "flex", fontFamily: M, fontWeight: 700, fontSize: size, letterSpacing: 0.2 }}>
+      <span style={{ color: C.ice }}>{SITE_HOST}</span>
+      {path && path !== "/" ? <span style={{ color: C.hi }}>{path}</span> : null}
     </div>
   );
 }
@@ -69,7 +86,7 @@ function Delta({ d, size }: { d: number; size: number }) {
   );
 }
 
-function Frame({ w, h, children, data, sys }: { w: number; h: number; children: React.ReactNode; data: LeagueData; sys: PointSystem }) {
+function Frame({ w, h, children, data, sys, path }: { w: number; h: number; children: React.ReactNode; data: LeagueData; sys: PointSystem; path: string }) {
   const s = sys.w;
   return (
     <div style={{ width: w, height: h, display: "flex", flexDirection: "column", background: C.bg, color: C.ice, fontFamily: M, position: "relative" }}>
@@ -80,7 +97,7 @@ function Frame({ w, h, children, data, sys }: { w: number; h: number; children: 
           <span>{s.sow === s.otw && s.sol === s.otl ? `${s.rw} reg win · ${s.otw} OT/SO win · ${s.otl} OT/SO loss · ${s.rl} reg loss` : `${s.rw} reg W · ${s.otw} OT W · ${s.sow} SO W · ${s.otl} OT L · ${s.sol} SO L · ${s.rl} reg L`}</span>
           <span>{`thru ${fmtDate(data.asOf)}`}</span>
         </div>
-        <BrandTag />
+        <BrandTag path={path} />
       </div>
     </div>
   );
@@ -104,7 +121,7 @@ function scopeCard(data: LeagueData, sys: PointSystem, scopeId: string, format: 
   if (format === "og") {
     const m = movers(rows, 5);
     return (
-      <Frame w={w} h={h} data={data} sys={sys}>
+      <Frame w={w} h={h} data={data} sys={sys} path={viewPath(data.league.id, sys.slug, { kind: "scope", scope: scopeId })}>
         <div style={{ display: "flex", flex: 1, gap: 50 }}>
           <div style={{ display: "flex", flexDirection: "column", width: 520 }}>
             <Title kicker={kicker} title={sys.headline} size={84} />
@@ -131,7 +148,7 @@ function scopeCard(data: LeagueData, sys: PointSystem, scopeId: string, format: 
   const fs = Math.min(56, Math.round(rh * 0.55));
   const label = n > 16 ? (r: Row) => r.ab : (r: Row) => r.short.toUpperCase();
   return (
-    <Frame w={w} h={h} data={data} sys={sys}>
+    <Frame w={w} h={h} data={data} sys={sys} path={viewPath(data.league.id, sys.slug, { kind: "scope", scope: scopeId })}>
       <Title kicker={kicker} title={sys.headline} size={88} />
       <div style={{ display: "flex", marginTop: 30, fontFamily: D, textTransform: "uppercase", fontWeight: 700, fontSize: (24) * K, color: C.mute, height: rh * 0.6, alignItems: "center" }}>
         <div style={{ width: 110 }} />
@@ -197,7 +214,7 @@ function teamCard(data: LeagueData, sys: PointSystem, ab: string, format: Format
   ];
 
   return (
-    <Frame w={w} h={h} data={data} sys={sys}>
+    <Frame w={w} h={h} data={data} sys={sys} path={viewPath(data.league.id, sys.slug, { kind: "team", team: ab })}>
       <div style={{ display: "flex", gap: 26, paddingTop: og ? 40 : 50, alignItems: "center" }}>
         {logos[t.ab] ? <Mark logo={logos[t.ab]} color={t.color} h={og ? 110 : 140} /> : <div style={{ width: 18, alignSelf: "stretch", background: t.color }} />}
         <div style={{ display: "flex", flexDirection: "column" }}>

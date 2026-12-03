@@ -3,20 +3,21 @@
 import type React from "react";
 import { BrandTag, LedStrip, C as T, D, K, M } from "./cards";
 import { EFFECTS, LEAGUE_SHARE, RESULTS, isFoolsGold, ord, pct, seasonLabel, type TeamSeason } from "./otPlayoffs";
+import { otPath } from "./otPlayoffs";
 
 export const OT_SIZES = { og: [1200, 630], post: [1080, 1350] } as const;
 export type OtFormat = keyof typeof OT_SIZES;
 
 const C = { bg: T.bg, ice: T.ice, mute: T.mute, rw: T.up, ot: T.down, so: T.downSoft, gold: "#ffd36b", hi: T.hi, rule: T.rule, band: "rgba(255,255,255,0.05)" };
 
-function Frame({ w, h, foot, children }: { w: number; h: number; foot: string; children: React.ReactNode }) {
+function Frame({ w, h, foot, children, path }: { w: number; h: number; foot: string; children: React.ReactNode; path: string }) {
   return (
     <div style={{ width: w, height: h, display: "flex", flexDirection: "column", background: C.bg, color: C.ice, fontFamily: M }}>
       <LedStrip w={w} />
       <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "0 60px" }}>{children}</div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", margin: "0 60px", padding: "20px 0 32px", borderTop: `2px solid ${C.rule}`, fontFamily: M, fontWeight: 500, fontSize: 20 }}>
         <span style={{ color: C.mute }}>{foot}</span>
-        <BrandTag />
+        <BrandTag path={path} />
       </div>
     </div>
   );
@@ -45,7 +46,7 @@ export function verdictCard(format: OtFormat) {
     </div>
   );
   return (
-    <Frame w={w} h={h} foot={og ? "+5 wins of each kind · series win % vs an even opponent" : "Logistic model of 300 playoff series · 50% = coin flip"}>
+    <Frame w={w} h={h} path={otPath({})} foot={og ? "+5 wins of each kind · series win % vs an even opponent" : "Logistic model of 300 playoff series · 50% = coin flip"}>
       <div style={{ display: "flex", flexDirection: "column", paddingTop: og ? 36 : 56 }}>
         <div style={{ fontFamily: D, textTransform: "uppercase", fontWeight: 900, fontSize: (og ? 28 : 34) * K, color: C.hi }}>NHL PLAYOFFS · 300 SERIES · 2006-2026</div>
         <div style={{ display: "flex", flexDirection: "column", fontFamily: D, textTransform: "uppercase", fontWeight: 900, fontSize: (og ? 64 : 92) * K, lineHeight: 0.98, marginTop: 6 }}>
@@ -71,7 +72,7 @@ export function teamCard(t: TeamSeason, format: OtFormat) {
   const parts: [string, number, string][] = [["Regulation", t.rw, C.rw], ["Overtime", t.otw, C.ot], ["Shootout", t.sow, C.so]];
   const nameSize = Math.min(og ? 76 : 96, Math.floor(((w - 120) / Math.max(10, t.name.length)) * 1.9));
   return (
-    <Frame w={w} h={h} foot={`League typical: about ${pct(LEAGUE_SHARE)} of wins after regulation`}>
+    <Frame w={w} h={h} path={otPath({ team: t })} foot={`League typical: about ${pct(LEAGUE_SHARE)} of wins after regulation`}>
       <div style={{ display: "flex", flexDirection: "column", paddingTop: og ? 34 : 56 }}>
         <div style={{ fontFamily: D, textTransform: "uppercase", fontWeight: 900, fontSize: (og ? 30 : 34) * K, color: fg ? C.gold : C.rw }}>{kicker}</div>
         <div style={{ fontFamily: D, textTransform: "uppercase", fontWeight: 900, fontSize: (nameSize) * K, lineHeight: 1 }}>{t.name.toUpperCase()}</div>
