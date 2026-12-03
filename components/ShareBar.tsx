@@ -38,7 +38,7 @@ export function ShareBar({ path, caption, imagePath, downloadPath }: { path: str
   return (
     <div className="share">
       <button className="btn" onClick={share}>Share</button>
-      <a className="btn alt" href={downloadPath} onClick={() => track("download_image")}>Download<span className="desk"> image</span></a>
+      <a className="btn alt" href={downloadPath} onClick={() => track("download_image")}>Download<span className="desk">&nbsp;image</span></a>
       <button className="chip desk" onClick={copyImage}>Copy image</button>
       <button className="chip desk" onClick={() => { copy(url(), "Link copied"); track("copy_link"); }}>Copy link</button>
       <a className="chip x" href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(caption)}`} target="_blank" rel="noopener noreferrer" onClick={(e) => { e.currentTarget.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(caption)}&url=${encodeURIComponent(url())}`; track("post_x"); }}>Post on X</a>
