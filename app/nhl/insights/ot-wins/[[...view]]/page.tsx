@@ -9,6 +9,7 @@ import {
 } from "@/lib/otPlayoffs";
 import { ShareBar } from "@/components/ShareBar";
 import { OtStrip, type StripDot } from "@/components/OtStrip";
+import { SiteFooter } from "@/components/SiteFooter";
 import "../ot.css";
 
 type Props = { params: Promise<{ view?: string[] }> };
@@ -36,8 +37,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = v.team ? `${seasonLabel(v.team.year)} ${v.team.name}: real or fool's gold?` : TITLE;
   const description = v.team ? teamCaption(v.team) : DESC;
   const image = otCardPath({ team: v.team }, "og", false, imageVersion());
+  const canonical = otPath({ era: v.era, team: v.team });
   return {
     title, description,
+    alternates: { canonical },
     openGraph: { title, description, images: [{ url: image, width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };
@@ -215,6 +218,7 @@ export default async function Page({ params }: Props) {
           </section>
         </div>
       </main>
+      <SiteFooter />
     </div>
   );
 }
