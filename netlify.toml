@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Next.js runtime: server-rendered pages, the /api share-card routes and ISR caching.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
