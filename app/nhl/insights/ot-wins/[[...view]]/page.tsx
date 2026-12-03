@@ -76,22 +76,25 @@ export default async function Page({ params }: Props) {
       <div className="rink" />
       <header className="band">
         <div className="wrap">
-          <Brand />
+          <div className="masthead">
+            <Brand />
+            <div className="mh-r">
+              <ShareBar path={path} caption={team ? teamCaption(team) : VERDICT_CAPTION} imagePath={otCardPath({ team }, "post")} downloadPath={otCardPath({ team }, "post", true)} />
+            </div>
+          </div>
           <p className="crumb"><Link href="/nhl/3-2-1-0">Alternate standings</Link> / Insights</p>
           <div className="top">
             <div>
               <h1>{TITLE}</h1>
               <p className="sub">Twenty NHL playoffs, {seriesIn("all").length} series, {PLAYOFF_TEAMS.length} playoff teams (2006 to 2026). Do regulation wins tell you more about a playoff team than its overtime and shootout wins?</p>
             </div>
-            <nav className="ctl" aria-label="Era">
-              <span className="lbl">Era</span>
+            <nav className="seg" aria-label="Era">
               {Object.values(ERAS).map((e) => (
-                <Link key={e.id} className="chip" aria-pressed={!team && e.id === era} href={otPath({ era: e.id })} scroll={false}>{e.name} <span className="faint">{e.span}</span></Link>
+                <Link key={e.id} aria-pressed={!team && e.id === era} href={otPath({ era: e.id })} scroll={false}>{e.name} <span className="faint">{e.span}</span></Link>
               ))}
             </nav>
           </div>
           <p className="verdict"><b>{vd.lead}</b> {vd.text}</p>
-          <ShareBar path={path} caption={team ? teamCaption(team) : VERDICT_CAPTION} imagePath={otCardPath({ team }, "post")} downloadPath={otCardPath({ team }, "post", true)} />
         </div>
       </header>
 

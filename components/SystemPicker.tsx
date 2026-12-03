@@ -10,7 +10,7 @@ export function SystemPicker({ presets, current, weights, fields, base }: { pres
   const pathname = usePathname();
   // On phones the chip rows scroll sideways; keep the selected chips in view.
   useEffect(() => {
-    document.querySelectorAll<HTMLElement>(".ctl [aria-pressed=true]").forEach((el) => {
+    document.querySelectorAll<HTMLElement>(".seg [aria-pressed=true], .tabs [aria-current=page]").forEach((el) => {
       const row = el.parentElement!;
       if (row.scrollWidth > row.clientWidth) row.scrollLeft = el.offsetLeft - row.clientWidth / 2 + el.offsetWidth / 2;
     });
@@ -25,12 +25,12 @@ export function SystemPicker({ presets, current, weights, fields, base }: { pres
   };
   return (
     <div className="picker">
-      <div className="ctl">
-        <span className="lbl">Points<span className="desk"> system</span></span>
+      <div className="lbl">Point system</div>
+      <div className="seg" role="group" aria-label="Point system">
         {presets.map((p) => (
-          <Link key={p.slug} className="chip" aria-pressed={p.slug === current} href={base.replace("__SYS__", p.slug)} scroll={false}>{p.name}</Link>
+          <Link key={p.slug} aria-pressed={p.slug === current} href={base.replace("__SYS__", p.slug)} scroll={false}>{p.name}</Link>
         ))}
-        <button className="chip" aria-pressed={!isPreset} onClick={() => setOpen((o) => !o)}>Custom</button>
+        <button aria-pressed={!isPreset} aria-expanded={open} onClick={() => setOpen((o) => !o)}>Custom ▾</button>
       </div>
       {open && (
         <div className="custom">

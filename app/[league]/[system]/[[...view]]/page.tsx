@@ -70,29 +70,29 @@ export default async function Page({ params }: Props) {
       <div className="rink" />
       <header className="band">
         <div className="wrap">
-          <Brand />
-          <div className="top">
-            <div>
-              <h1 className={team ? "withlogo" : undefined}>{team && <Logo team={team} h={56} />}{team ? team.name : system.headline}</h1>
-              <p className="sub">
-                {team ? `${system.headline}. ` : ""}{system.blurb} {data.live ? `Live ${league.season} standings, updated ${fmtDate(data.asOf)}.` : `${league.season} standings through ${fmtDate(data.asOf)}.`}
-              </p>
+          <div className="masthead">
+            <Brand />
+            <div className="mh-r">
+              {league.id === "nhl" && <Link className="insight desk" href="/nhl/insights/ot-wins">Do OT wins matter in the playoffs? →</Link>}
+              <ShareBar path={path} caption={cap} imagePath={cardPath(league.id, system.slug, view, "post")} downloadPath={cardPath(league.id, system.slug, view, "post", true)} />
             </div>
-            <SystemPicker presets={league.presets.map(({ slug, name }) => ({ slug, name }))} current={system.slug} weights={system.w} fields={league.custom} base={base} />
           </div>
-          <nav className="ctl scopes" aria-label="View">
-            <span className="lbl">View</span>
-            {league.scopes.map((sc) => (
-              <Link key={sc.id} className="chip" aria-pressed={view.kind === "scope" && view.scope === sc.id} href={viewPath(league.id, system.slug, { kind: "scope", scope: sc.id })} scroll={false}>{sc.name}</Link>
-            ))}
-            {league.id === "nhl" && <Link className="chip insight" href="/nhl/insights/ot-wins">Do OT wins matter in the playoffs? →</Link>}
-          </nav>
-          <ShareBar path={path} caption={cap} imagePath={cardPath(league.id, system.slug, view, "post")} downloadPath={cardPath(league.id, system.slug, view, "post", true)} />
+          <h1 className={team ? "withlogo" : undefined}>{team && <Logo team={team} h={56} />}{team ? team.name : system.headline}</h1>
+          <p className="sub">
+            {team ? `${system.headline}. ` : ""}{system.blurb} {data.live ? `Live ${league.season} standings, updated ${fmtDate(data.asOf)}.` : `${league.season} standings through ${fmtDate(data.asOf)}.`}
+          </p>
+          <SystemPicker presets={league.presets.map(({ slug, name }) => ({ slug, name }))} current={system.slug} weights={system.w} fields={league.custom} base={base} />
         </div>
       </header>
 
       <main className="band" style={{ paddingTop: 0 }}>
         <div className="wrap">
+          <nav className="tabs" aria-label="View">
+            {league.scopes.map((sc) => (
+              <Link key={sc.id} aria-current={view.kind === "scope" && view.scope === sc.id ? "page" : undefined} href={viewPath(league.id, system.slug, { kind: "scope", scope: sc.id })} scroll={false}>{sc.name}</Link>
+            ))}
+            {league.id === "nhl" && <Link className="tab-insight" href="/nhl/insights/ot-wins">OT wins →</Link>}
+          </nav>
           {team ? (
             <section className="grid">
               <div className="panel teamhero">
