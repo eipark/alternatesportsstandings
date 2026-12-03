@@ -129,7 +129,6 @@ h1.withlogo{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .masthead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
 .masthead .brand{margin-bottom:0}
 .mh-r{display:flex;align-items:center;gap:14px}
-.mh-r .share{margin-top:0;flex-wrap:nowrap}
 .insight{font-size:13px;color:var(--mute);text-decoration:none;white-space:nowrap}
 .insight:hover{color:var(--hi)}
 .picker{margin-top:18px}
@@ -140,7 +139,9 @@ h1.withlogo{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .seg>a:hover,.seg>button:hover{color:var(--ink)}
 .seg>[aria-pressed=true]{background:var(--hi);color:#000}
 .seg>:focus-visible{outline:2px solid var(--hi);outline-offset:1px}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-x:auto;scrollbar-width:none}
+.viewbar{display:flex;align-items:flex-end;gap:16px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.viewbar .share{margin:0 0 6px;flex-wrap:nowrap}
+.tabs{display:flex;flex:1;gap:4px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{flex:none;font:700 14px var(--f-text),sans-serif;color:var(--mute);text-decoration:none;padding:10px 12px;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
 .tabs a:hover{color:var(--ink)}
@@ -152,7 +153,7 @@ h1.withlogo{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   .picker{margin-top:12px}
   .seg{display:flex;width:100%}
   .seg>a,.seg>button{font-size:14px;padding:8px 11px}
-  .tabs{margin-inline:calc(-1 * max(5vw,16px));padding-inline:max(5vw,16px);margin-bottom:14px}
+  .viewbar{margin-inline:calc(-1 * max(5vw,16px));padding-inline:max(5vw,16px);margin-bottom:14px}
   .tabs a{font-size:13px;padding:9px 10px}
 }
 header.band{padding-bottom:14px}

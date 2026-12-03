@@ -72,7 +72,6 @@ export default async function Page({ params }: Props) {
             <Brand />
             <div className="mh-r">
               {league.id === "nhl" && <Link className="insight desk" href="/nhl/insights/ot-wins">Do OT wins matter in the playoffs? →</Link>}
-              <ShareBar path={path} caption={cap} imagePath={cardPath(league.id, system.slug, view, "post")} downloadPath={cardPath(league.id, system.slug, view, "post", true)} />
             </div>
           </div>
           <h1 className={team ? "withlogo" : undefined}>{team && <Logo team={team} h={56} />}{team ? team.name : system.headline}</h1>
@@ -85,12 +84,15 @@ export default async function Page({ params }: Props) {
 
       <main className="band" style={{ paddingTop: 0 }}>
         <div className="wrap">
+          <div className="viewbar">
           <nav className="tabs" aria-label="View">
             {league.scopes.map((sc) => (
               <Link key={sc.id} aria-current={view.kind === "scope" && view.scope === sc.id ? "page" : undefined} href={viewPath(league.id, system.slug, { kind: "scope", scope: sc.id })} scroll={false}>{sc.name}</Link>
             ))}
             {league.id === "nhl" && <Link className="tab-insight" href="/nhl/insights/ot-wins">OT wins →</Link>}
           </nav>
+            <ShareBar path={path} caption={cap} imagePath={cardPath(league.id, system.slug, view, "post")} downloadPath={cardPath(league.id, system.slug, view, "post", true)} />
+          </div>
           {team ? (
             <section className="grid">
               <div className="panel teamhero">
