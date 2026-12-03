@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { loadFonts } from "@/lib/fonts";
+import { cardLogos } from "@/lib/logos";
 import { resolve } from "@/lib/view";
 import { cardSize, renderCard, SIZES, type Format } from "@/lib/cards";
 
@@ -15,7 +16,9 @@ export async function GET(req: Request, ctx: { params: Promise<{ league: string;
   const f = url.searchParams.get("format");
   const format: Format = f && f in SIZES ? (f as Format) : "og";
   const data = await r.league.load();
-  const el = renderCard(data, r.system, r.view, format);
+  const rv = r.view;
+  const shown = rv.kind === "team" ? data.teams.filter((t) => t.ab === rv.team) : data.teams.filter(r.league.scopes.find((s) => s.id === rv.scope)!.filter);
+  const el = renderCard(data, r.system, rv, format, await cardLogos(shown));
   if (!el) return new Response("Unknown team", { status: 404 });
   const [width, height] = cardSize(r.view, format);
   const name = `${l}-${r.system.slug}-${r.view.kind === "team" ? r.view.team.toLowerCase() : r.view.scope}-${format}.png`;

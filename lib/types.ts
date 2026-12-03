@@ -22,6 +22,8 @@ export interface Team {
   gf: number;
   ga: number;
   color: string;
+  /** Logo for light backgrounds and for dark backgrounds (absolute URLs, usually SVG). */
+  logo?: { light: string; dark: string };
   o: Record<Outcome, number>;
 }
 
