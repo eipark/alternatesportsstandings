@@ -1,0 +1,210 @@
+/* Share-card layouts rendered by next/og (Satori). Satori supports flexbox only:
+   every element with more than one child needs display:flex. */
+import type React from "react";
+import type { LeagueData } from "./types";
+import type { PointSystem } from "./systems";
+import { movers, ord, standings, type Row } from "./standings";
+import type { View } from "./view";
+
+export const SIZES = { og: [1200, 630], post: [1080, 1350], story: [1080, 1920] } as const;
+export type Format = keyof typeof SIZES;
+
+const C = { bg: "#0a0f1d", ice: "#eef3fb", mute: "#8c98b2", up: "#4f86ff", down: "#ff4d5a", flat: "#56627c", red: "#d0202e", blue: "#1747c9", rule: "#1c2640", band: "rgba(255,255,255,0.04)" };
+const D = "Barlow Condensed";
+
+const fmtDate = (iso: string) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+
+function Delta({ d, size }: { d: number; size: number }) {
+  const color = d > 0 ? C.up : d < 0 ? C.down : C.flat;
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: size * 0.2, color, fontFamily: D, fontWeight: 800, fontSize: size }}>
+      {d !== 0 && (
+        <svg width={size * 0.6} height={size * 0.6} viewBox="0 0 10 10">
+          <path d={d > 0 ? "M5 1 L9.5 9 L0.5 9 Z" : "M5 9 L9.5 1 L0.5 1 Z"} fill={color} />
+        </svg>
+      )}
+      <span>{d === 0 ? "–" : Math.abs(d)}</span>
+    </div>
+  );
+}
+
+function Frame({ w, h, children, data, sys }: { w: number; h: number; children: React.ReactNode; data: LeagueData; sys: PointSystem }) {
+  const s = sys.w;
+  return (
+    <div style={{ width: w, height: h, display: "flex", flexDirection: "column", background: C.bg, color: C.ice, fontFamily: "Barlow", position: "relative" }}>
+      <div style={{ display: "flex", height: 14, width: "100%" }}>
+        <div style={{ width: "33%", background: C.blue }} />
+        <div style={{ width: "13%" }} />
+        <div style={{ width: "8%", background: C.red }} />
+        <div style={{ width: "13%" }} />
+        <div style={{ width: "33%", background: C.blue }} />
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "0 60px" }}>{children}</div>
+      <div style={{ display: "flex", justifyContent: "space-between", margin: "0 60px", padding: "26px 0 40px", borderTop: `2px solid ${C.rule}`, fontFamily: D, fontWeight: 600, fontSize: 28 }}>
+        <span style={{ color: C.mute }}>{s.sow === s.otw && s.sol === s.otl ? `${s.rw} reg win · ${s.otw} OT/SO win · ${s.otl} OT/SO loss · ${s.rl} reg loss` : `${s.rw} reg W · ${s.otw} OT W · ${s.sow} SO W · ${s.otl} OT L · ${s.sol} SO L · ${s.rl} reg L`}</span>
+        <span>{`thru ${fmtDate(data.asOf)}`}</span>
+      </div>
+    </div>
+  );
+}
+
+function Title({ kicker, title, size }: { kicker: string; title: string; size: number }) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", paddingTop: 56 }}>
+      <div style={{ fontFamily: D, fontWeight: 800, fontSize: 34, color: C.red, textTransform: "uppercase" }}>{kicker}</div>
+      <div style={{ fontFamily: D, fontWeight: 800, fontSize: size, lineHeight: 1, letterSpacing: -1 }}>{title}</div>
+    </div>
+  );
+}
+
+function scopeCard(data: LeagueData, sys: PointSystem, scopeId: string, format: Format) {
+  const [w, h] = SIZES[format];
+  const scope = data.league.scopes.find((s) => s.id === scopeId)!;
+  const rows = standings(data, sys.w, scopeId);
+  const kicker = `${scope.long} · ${data.league.season}`;
+
+  if (format === "og") {
+    const m = movers(rows, 5);
+    return (
+      <Frame w={w} h={h} data={data} sys={sys}>
+        <div style={{ display: "flex", flex: 1, gap: 50 }}>
+          <div style={{ display: "flex", flexDirection: "column", width: 520 }}>
+            <Title kicker={kicker} title={sys.headline} size={84} />
+            <div style={{ fontSize: 28, color: C.mute, marginTop: 20, lineHeight: 1.3 }}>See who climbs and who falls.</div>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", flex: 1, paddingTop: 60, gap: 8 }}>
+            {(m.length ? m : rows.slice(0, 5)).map((r) => (
+              <div key={r.ab} style={{ display: "flex", alignItems: "center", gap: 18, background: C.band, padding: "10px 18px" }}>
+                <div style={{ width: 10, height: 44, background: r.color }} />
+                <div style={{ fontFamily: D, fontWeight: 800, fontSize: 40, flex: 1 }}>{r.short.toUpperCase()}</div>
+                <div style={{ fontFamily: D, fontWeight: 600, fontSize: 28, color: C.mute }}>{`${ord(r.rankActual)} → ${ord(r.rankAlt)}`}</div>
+                <div style={{ display: "flex", width: 70, justifyContent: "flex-end" }}><Delta d={r.delta} size={36} /></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Frame>
+    );
+  }
+
+  const n = rows.length;
+  const avail = h - 250 - 150 - 60;
+  const rh = Math.min(110, Math.floor(avail / (n + 0.6)));
+  const fs = Math.min(56, Math.round(rh * 0.55));
+  const label = n > 16 ? (r: Row) => r.ab : (r: Row) => r.short.toUpperCase();
+  return (
+    <Frame w={w} h={h} data={data} sys={sys}>
+      <Title kicker={kicker} title={sys.headline} size={88} />
+      <div style={{ display: "flex", marginTop: 30, fontFamily: D, fontWeight: 600, fontSize: 24, color: C.mute, height: rh * 0.6, alignItems: "center" }}>
+        <div style={{ width: 110 }} />
+        <div style={{ flex: 1 }}>{n <= 16 ? "TEAM   (REG W · OT/SO W · OT/SO L · REG L)" : "TEAM"}</div>
+        <div style={{ width: 150, display: "flex", justifyContent: "flex-end" }}>{`${sys.name.toUpperCase()}`}</div>
+        <div style={{ width: 130, display: "flex", justifyContent: "flex-end" }}>ACTUAL</div>
+        <div style={{ width: 110, display: "flex", justifyContent: "flex-end" }}>RANK</div>
+      </div>
+      {rows.map((r, i) => (
+        <div key={r.ab} style={{ display: "flex", alignItems: "center", height: rh, background: i % 2 ? "transparent" : C.band, margin: "0 -20px", padding: "0 20px" }}>
+          <div style={{ width: 70, display: "flex", justifyContent: "flex-end", fontFamily: D, fontWeight: 800, fontSize: fs, color: C.mute }}>{r.rankAlt}</div>
+          <div style={{ width: 10, height: rh * 0.62, background: r.color, margin: "0 20px 0 20px" }} />
+          <div style={{ flex: 1, display: "flex", alignItems: "baseline", gap: 16 }}>
+            <span style={{ fontFamily: D, fontWeight: 800, fontSize: fs }}>{label(r)}</span>
+            {n <= 16 && <span style={{ fontFamily: D, fontWeight: 600, fontSize: fs * 0.5, color: C.mute }}>{`${r.o.rw}-${r.o.otw + r.o.sow}-${r.o.otl + r.o.sol}-${r.o.rl}`}</span>}
+            {r.inAlt && !r.inActual && <span style={{ fontFamily: D, fontWeight: 800, fontSize: fs * 0.45, color: C.up }}>IN THE PLAYOFFS</span>}
+            {!r.inAlt && r.inActual && <span style={{ fontFamily: D, fontWeight: 800, fontSize: fs * 0.45, color: C.down }}>OUT OF THE PLAYOFFS</span>}
+          </div>
+          <div style={{ width: 150, display: "flex", justifyContent: "flex-end", fontFamily: D, fontWeight: 800, fontSize: fs * 1.05 }}>{r.alt}</div>
+          <div style={{ width: 130, display: "flex", justifyContent: "flex-end", fontFamily: D, fontWeight: 600, fontSize: fs * 0.75, color: C.mute }}>{r.actual}</div>
+          <div style={{ width: 110, display: "flex", justifyContent: "flex-end" }}><Delta d={r.delta} size={fs * 0.75} /></div>
+        </div>
+      ))}
+    </Frame>
+  );
+}
+
+function teamCard(data: LeagueData, sys: PointSystem, ab: string, format: Format) {
+  const [w, h] = SIZES[format];
+  const lg = standings(data, sys.w, "league");
+  const t = lg.find((r) => r.ab === ab);
+  if (!t) return null;
+  const divScope = data.league.scopes.find((s) => s.long.startsWith(t.div))!;
+  const dv = standings(data, sys.w, divScope.id).find((r) => r.ab === ab)!;
+  const verdict = t.inAlt && !t.inActual ? ["Into the playoffs", C.up] : !t.inAlt && t.inActual ? ["Out of the playoffs", C.down] : t.inAlt ? ["Still a playoff team", C.ice] : ["Still outside the playoffs", C.mute];
+  const og = format === "og";
+  const big = og ? 170 : 220;
+
+  const Tile = ({ label, a, b, d }: { label: string; a: number; b: number; d: number }) => (
+    <div style={{ display: "flex", flexDirection: "column", flex: 1, background: C.band, padding: "22px 30px" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", fontFamily: D, fontWeight: 600, fontSize: 30, color: C.mute }}>
+        <span>{label}</span>
+        <Delta d={d} size={40} />
+      </div>
+      <div style={{ fontFamily: D, fontWeight: 800, fontSize: og ? 72 : 80, whiteSpace: "nowrap", marginTop: 8 }}>{`${ord(a)} → ${ord(b)}`}</div>
+    </div>
+  );
+  const parts: [string, number, string][] = [
+    ["Reg wins", t.o.rw, C.up], ["OT/SO wins", t.o.otw + t.o.sow, "#8fb0ff"], ["OT/SO losses", t.o.otl + t.o.sol, "#ff9aa2"], ["Reg losses", t.o.rl, C.down],
+  ];
+
+  return (
+    <Frame w={w} h={h} data={data} sys={sys}>
+      <div style={{ display: "flex", gap: 22, paddingTop: 50 }}>
+        <div style={{ width: 18, background: t.color }} />
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ fontFamily: D, fontWeight: 800, fontSize: 34, color: C.red }}>{sys.headline.toUpperCase()}</div>
+          <div style={{ fontFamily: D, fontWeight: 800, fontSize: og ? 80 : 96, lineHeight: 1 }}>{t.name.toUpperCase()}</div>
+        </div>
+      </div>
+      <div style={{ display: "flex", gap: og ? 40 : 0, marginTop: og ? 16 : 50, alignItems: "flex-end" }}>
+        <div style={{ display: "flex", flexDirection: "column", width: og ? 300 : 440 }}>
+          <span style={{ fontFamily: D, fontWeight: 600, fontSize: 32, color: C.mute }}>ACTUAL POINTS</span>
+          <span style={{ fontFamily: D, fontWeight: 800, fontSize: big, lineHeight: 1, color: C.mute }}>{t.actual}</span>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", width: og ? 300 : 440 }}>
+          <span style={{ fontFamily: D, fontWeight: 600, fontSize: 32, color: C.mute }}>{`${sys.name.toUpperCase()} POINTS`}</span>
+          <span style={{ fontFamily: D, fontWeight: 800, fontSize: big, lineHeight: 1 }}>{t.alt}</span>
+        </div>
+        {og && (
+          <div style={{ display: "flex", flexDirection: "column", flex: 1, gap: 6, paddingBottom: 20 }}>
+            <div style={{ fontFamily: D, fontWeight: 600, fontSize: 30, color: C.mute }}>IN THE NHL</div>
+            <div style={{ display: "flex", alignItems: "center", gap: 18, fontFamily: D, fontWeight: 800, fontSize: 64 }}>{`${ord(t.rankActual)} → ${ord(t.rankAlt)}`}<Delta d={t.delta} size={40} /></div>
+            <div style={{ fontFamily: D, fontWeight: 800, fontSize: 36, color: verdict[1] }}>{verdict[0]}</div>
+          </div>
+        )}
+      </div>
+      {!og ? (
+        <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+          <div style={{ display: "flex", gap: 40, marginTop: 50 }}>
+            <Tile label="IN THE NHL" a={t.rankActual} b={t.rankAlt} d={t.delta} />
+            <Tile label={`IN THE ${t.div.toUpperCase()}`} a={dv.rankActual} b={dv.rankAlt} d={dv.delta} />
+          </div>
+          <div style={{ fontFamily: D, fontWeight: 600, fontSize: 30, color: C.mute, marginTop: 56 }}>HOW THEY GOT THEIR POINTS</div>
+          <div style={{ display: "flex", height: 56, marginTop: 14, gap: 4 }}>
+            {parts.filter((p) => p[1] > 0).map(([l, v, c]) => <div key={l} style={{ flex: v, background: c }} />)}
+          </div>
+          <div style={{ display: "flex", gap: 36, marginTop: 20, fontFamily: D, fontWeight: 600, fontSize: 30 }}>
+            {parts.map(([l, v, c]) => (
+              <div key={l} style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                <div style={{ width: 22, height: 22, background: c }} />
+                <span>{`${l} ${v}`}</span>
+              </div>
+            ))}
+          </div>
+          <div style={{ fontFamily: D, fontWeight: 800, fontSize: 56, color: verdict[1], marginTop: "auto", marginBottom: 40 }}>{verdict[0]}</div>
+        </div>
+      ) : (
+        <div style={{ flex: 1 }} />
+      )}
+    </Frame>
+  );
+}
+
+export function renderCard(data: LeagueData, sys: PointSystem, view: View, format: Format) {
+  if (view.kind === "team") return teamCard(data, sys, view.team, format === "story" ? "post" : format);
+  return scopeCard(data, sys, view.scope, format === "post" && view.scope === "league" ? "story" : format);
+}
+
+export function cardSize(view: View, format: Format): readonly [number, number] {
+  if (view.kind === "team" && format === "story") return SIZES.post;
+  if (view.kind === "scope" && view.scope === "league" && format === "post") return SIZES.story;
+  return SIZES[format];
+}
