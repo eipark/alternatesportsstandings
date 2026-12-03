@@ -24,16 +24,19 @@ async function loadDay(day: string): Promise<DayStats> {
 export async function statsFor(days: number): Promise<DayStats[]> {
   const s = store();
   const today = dayKey(new Date());
-  return Promise.all(
-    lastDays(days).map(async (day) => {
-      if (day !== today) {
-        const cached = (await s.get(`d/${day}`, { type: "json" })) as DayStats | null;
-        if (cached) return cached;
-      }
-      const sum = await loadDay(day);
-      // Days before yesterday are closed, so their summary never changes. (Yesterday may still get late beacons.)
-      if (day < dayKey(new Date(Date.now() - 86_400_000))) await s.setJSON(`d/${day}`, sum);
-      return sum;
-    }),
-  );
+  const yesterday = dayKey(new Date(Date.now() - 86_400_000));
+  // List summaries first rather than reading keys that may not exist.
+  const cached = new Set((await s.list({ prefix: "d/" })).blobs.map((b) => b.key));
+  const out: DayStats[] = [];
+  for (const day of lastDays(days)) {
+    if (day !== today && cached.has(`d/${day}`)) {
+      const hit = (await s.get(`d/${day}`, { type: "json" })) as DayStats | null;
+      if (hit) { out.push(hit); continue; }
+    }
+    const sum = await loadDay(day);
+    // Days before yesterday are closed, so their summary never changes. (Yesterday may still get late beacons.)
+    if (day < yesterday) await s.setJSON(`d/${day}`, sum).catch((e) => console.error("analytics: cache failed", e));
+    out.push(sum);
+  }
+  return out;
 }
