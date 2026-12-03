@@ -150,6 +150,9 @@ function teamCard(data: LeagueData, sys: PointSystem, ab: string, format: Format
   const verdict = t.inAlt && !t.inActual ? ["Into the playoffs", C.up] : !t.inAlt && t.inActual ? ["Out of the playoffs", C.down] : t.inAlt ? ["Still a playoff team", C.ice] : ["Still outside the playoffs", C.mute];
   const og = format === "og";
   const big = og ? 170 : 220;
+  // Fit the name on one line beside the logo: Barlow Condensed 800 caps average about 0.5em per character.
+  const nameRoom = w - 120 - (logos[t.ab] ? Math.round((og ? 110 : 140) * 1.5) + 26 : 44);
+  const nameSize = Math.min(og ? 80 : 96, Math.floor(nameRoom / (t.name.length * 0.52)));
 
   const Tile = ({ label, a, b, d }: { label: string; a: number; b: number; d: number }) => (
     <div style={{ display: "flex", flexDirection: "column", flex: 1, background: C.band, padding: "22px 30px" }}>
@@ -170,7 +173,7 @@ function teamCard(data: LeagueData, sys: PointSystem, ab: string, format: Format
         {logos[t.ab] ? <Mark logo={logos[t.ab]} color={t.color} h={og ? 110 : 140} /> : <div style={{ width: 18, alignSelf: "stretch", background: t.color }} />}
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontFamily: D, fontWeight: 800, fontSize: 34, color: C.red }}>{sys.headline.toUpperCase()}</div>
-          <div style={{ fontFamily: D, fontWeight: 800, fontSize: og ? 80 : 96, lineHeight: 1 }}>{t.name.toUpperCase()}</div>
+          <div style={{ fontFamily: D, fontWeight: 800, fontSize: nameSize, lineHeight: 1, whiteSpace: "nowrap" }}>{t.name.toUpperCase()}</div>
         </div>
       </div>
       <div style={{ display: "flex", gap: og ? 40 : 0, marginTop: og ? 16 : 50, alignItems: "flex-end" }}>
