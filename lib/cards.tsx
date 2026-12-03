@@ -6,11 +6,20 @@ import type { PointSystem } from "./systems";
 import { movers, ord, standings, type Row } from "./standings";
 import type { View } from "./view";
 
+export type Logos = Record<string, string>;
+
 export const SIZES = { og: [1200, 630], post: [1080, 1350], story: [1080, 1920] } as const;
 export type Format = keyof typeof SIZES;
 
 const C = { bg: "#0a0f1d", ice: "#eef3fb", mute: "#8c98b2", up: "#4f86ff", down: "#ff4d5a", flat: "#56627c", red: "#d0202e", blue: "#1747c9", rule: "#1c2640", band: "rgba(255,255,255,0.04)" };
 const D = "Barlow Condensed";
+
+/** Team logo if we have one, else the team-colour bar. Logos are 3:2. */
+function Mark({ logo, color, h }: { logo?: string; color: string; h: number }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  if (logo) return <img src={logo} width={Math.round(h * 1.5)} height={h} style={{ objectFit: "contain" }} alt="" />;
+  return <div style={{ width: 10, height: h, background: color }} />;
+}
 
 const fmtDate = (iso: string) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
@@ -57,7 +66,7 @@ function Title({ kicker, title, size }: { kicker: string; title: string; size: n
   );
 }
 
-function scopeCard(data: LeagueData, sys: PointSystem, scopeId: string, format: Format) {
+function scopeCard(data: LeagueData, sys: PointSystem, scopeId: string, format: Format, logos: Logos) {
   const [w, h] = SIZES[format];
   const scope = data.league.scopes.find((s) => s.id === scopeId)!;
   const rows = standings(data, sys.w, scopeId);
@@ -75,8 +84,8 @@ function scopeCard(data: LeagueData, sys: PointSystem, scopeId: string, format: 
           <div style={{ display: "flex", flexDirection: "column", flex: 1, paddingTop: 60, gap: 8 }}>
             {(m.length ? m : rows.slice(0, 5)).map((r) => (
               <div key={r.ab} style={{ display: "flex", alignItems: "center", gap: 18, background: C.band, padding: "10px 18px" }}>
-                <div style={{ width: 10, height: 44, background: r.color }} />
-                <div style={{ fontFamily: D, fontWeight: 800, fontSize: 40, flex: 1 }}>{r.short.toUpperCase()}</div>
+                <div style={{ display: "flex", width: 84, justifyContent: "center" }}><Mark logo={logos[r.ab]} color={r.color} h={52} /></div>
+                <div style={{ fontFamily: D, fontWeight: 800, fontSize: r.short.length > 8 ? 34 : 40, flex: 1, whiteSpace: "nowrap" }}>{r.short.toUpperCase()}</div>
                 <div style={{ fontFamily: D, fontWeight: 600, fontSize: 28, color: C.mute }}>{`${ord(r.rankActual)} → ${ord(r.rankAlt)}`}</div>
                 <div style={{ display: "flex", width: 70, justifyContent: "flex-end" }}><Delta d={r.delta} size={36} /></div>
               </div>
@@ -105,13 +114,23 @@ function scopeCard(data: LeagueData, sys: PointSystem, scopeId: string, format: 
       {rows.map((r, i) => (
         <div key={r.ab} style={{ display: "flex", alignItems: "center", height: rh, background: i % 2 ? "transparent" : C.band, margin: "0 -20px", padding: "0 20px" }}>
           <div style={{ width: 70, display: "flex", justifyContent: "flex-end", fontFamily: D, fontWeight: 800, fontSize: fs, color: C.mute }}>{r.rankAlt}</div>
-          <div style={{ width: 10, height: rh * 0.62, background: r.color, margin: "0 20px 0 20px" }} />
-          <div style={{ flex: 1, display: "flex", alignItems: "baseline", gap: 16 }}>
-            <span style={{ fontFamily: D, fontWeight: 800, fontSize: fs }}>{label(r)}</span>
-            {n <= 16 && <span style={{ fontFamily: D, fontWeight: 600, fontSize: fs * 0.5, color: C.mute }}>{`${r.o.rw}-${r.o.otw + r.o.sow}-${r.o.otl + r.o.sol}-${r.o.rl}`}</span>}
-            {r.inAlt && !r.inActual && <span style={{ fontFamily: D, fontWeight: 800, fontSize: fs * 0.45, color: C.up }}>IN THE PLAYOFFS</span>}
-            {!r.inAlt && r.inActual && <span style={{ fontFamily: D, fontWeight: 800, fontSize: fs * 0.45, color: C.down }}>OUT OF THE PLAYOFFS</span>}
-          </div>
+          <div style={{ display: "flex", width: logos[r.ab] ? Math.round(rh * 0.72 * 1.5) + 24 : 50, justifyContent: "center", margin: "0 8px" }}><Mark logo={logos[r.ab]} color={r.color} h={Math.round(rh * (logos[r.ab] ? 0.72 : 0.62))} /></div>
+          {n <= 16 ? (
+            <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+              <span style={{ fontFamily: D, fontWeight: 800, fontSize: fs, lineHeight: 1, whiteSpace: "nowrap" }}>{label(r)}</span>
+              <div style={{ display: "flex", gap: 14, marginTop: 6, fontFamily: D, fontSize: Math.max(22, fs * 0.45), lineHeight: 1 }}>
+                <span style={{ fontWeight: 600, color: C.mute }}>{`${r.o.rw}-${r.o.otw + r.o.sow}-${r.o.otl + r.o.sol}-${r.o.rl}`}</span>
+                {r.inAlt && !r.inActual && <span style={{ fontWeight: 800, color: C.up }}>INTO THE PLAYOFFS</span>}
+                {!r.inAlt && r.inActual && <span style={{ fontWeight: 800, color: C.down }}>OUT OF THE PLAYOFFS</span>}
+              </div>
+            </div>
+          ) : (
+            <div style={{ flex: 1, display: "flex", alignItems: "baseline", gap: 16 }}>
+              <span style={{ fontFamily: D, fontWeight: 800, fontSize: fs, whiteSpace: "nowrap" }}>{label(r)}</span>
+              {r.inAlt && !r.inActual && <span style={{ fontFamily: D, fontWeight: 800, fontSize: fs * 0.5, color: C.up }}>INTO THE PLAYOFFS</span>}
+              {!r.inAlt && r.inActual && <span style={{ fontFamily: D, fontWeight: 800, fontSize: fs * 0.5, color: C.down }}>OUT OF THE PLAYOFFS</span>}
+            </div>
+          )}
           <div style={{ width: 150, display: "flex", justifyContent: "flex-end", fontFamily: D, fontWeight: 800, fontSize: fs * 1.05 }}>{r.alt}</div>
           <div style={{ width: 130, display: "flex", justifyContent: "flex-end", fontFamily: D, fontWeight: 600, fontSize: fs * 0.75, color: C.mute }}>{r.actual}</div>
           <div style={{ width: 110, display: "flex", justifyContent: "flex-end" }}><Delta d={r.delta} size={fs * 0.75} /></div>
@@ -121,7 +140,7 @@ function scopeCard(data: LeagueData, sys: PointSystem, scopeId: string, format: 
   );
 }
 
-function teamCard(data: LeagueData, sys: PointSystem, ab: string, format: Format) {
+function teamCard(data: LeagueData, sys: PointSystem, ab: string, format: Format, logos: Logos) {
   const [w, h] = SIZES[format];
   const lg = standings(data, sys.w, "league");
   const t = lg.find((r) => r.ab === ab);
@@ -147,8 +166,8 @@ function teamCard(data: LeagueData, sys: PointSystem, ab: string, format: Format
 
   return (
     <Frame w={w} h={h} data={data} sys={sys}>
-      <div style={{ display: "flex", gap: 22, paddingTop: 50 }}>
-        <div style={{ width: 18, background: t.color }} />
+      <div style={{ display: "flex", gap: 26, paddingTop: og ? 40 : 50, alignItems: "center" }}>
+        {logos[t.ab] ? <Mark logo={logos[t.ab]} color={t.color} h={og ? 110 : 140} /> : <div style={{ width: 18, alignSelf: "stretch", background: t.color }} />}
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontFamily: D, fontWeight: 800, fontSize: 34, color: C.red }}>{sys.headline.toUpperCase()}</div>
           <div style={{ fontFamily: D, fontWeight: 800, fontSize: og ? 80 : 96, lineHeight: 1 }}>{t.name.toUpperCase()}</div>
@@ -198,9 +217,9 @@ function teamCard(data: LeagueData, sys: PointSystem, ab: string, format: Format
   );
 }
 
-export function renderCard(data: LeagueData, sys: PointSystem, view: View, format: Format) {
-  if (view.kind === "team") return teamCard(data, sys, view.team, format === "story" ? "post" : format);
-  return scopeCard(data, sys, view.scope, format === "post" && view.scope === "league" ? "story" : format);
+export function renderCard(data: LeagueData, sys: PointSystem, view: View, format: Format, logos: Logos = {}) {
+  if (view.kind === "team") return teamCard(data, sys, view.team, format === "story" ? "post" : format, logos);
+  return scopeCard(data, sys, view.scope, format === "post" && view.scope === "league" ? "story" : format, logos);
 }
 
 export function cardSize(view: View, format: Format): readonly [number, number] {

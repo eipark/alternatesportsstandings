@@ -58,7 +58,7 @@ th:nth-child(2),td:nth-child(2){text-align:left}
 tbody tr:hover,tr.hl{background:var(--panel)}
 td.tm{font-weight:700}
 td.tm a{text-decoration:none}
-td.tm i{display:inline-block;width:8px;height:18px;border-radius:2px;vertical-align:-3px;margin-right:8px}
+td.tm a{display:inline-flex;align-items:center;gap:8px}
 td.big{font-family:var(--f-display);font-weight:800;font-size:20px}
 td.d{font-size:18px}
 .pin{font-size:12px;font-weight:700;color:var(--up);border:1.5px solid currentColor;border-radius:4px;padding:0 4px;margin-left:6px}
@@ -73,3 +73,7 @@ td.d{font-size:18px}
 table.mini td{text-align:left;padding:6px 0}
 table.mini td+td{text-align:right;font-weight:700}
 img.card{width:100%;height:auto;border-radius:12px;display:block}
+.logo{display:inline-flex;flex:none}
+.logo img{display:block;object-fit:contain}
+.bar{display:inline-block;width:8px;border-radius:2px;flex:none}
+h1.withlogo{display:flex;align-items:center;gap:14px;flex-wrap:wrap}

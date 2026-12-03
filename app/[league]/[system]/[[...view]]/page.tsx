@@ -7,6 +7,7 @@ import { movers, ord, playoffSwaps, standings, type Row } from "@/lib/standings"
 import { SystemPicker } from "@/components/SystemPicker";
 import { ShareBar } from "@/components/ShareBar";
 import { Slope } from "@/components/Slope";
+import { Logo } from "@/components/Logo";
 import type { LeagueData } from "@/lib/types";
 
 export const revalidate = 1800;
@@ -70,7 +71,7 @@ export default async function Page({ params }: Props) {
         <div className="wrap">
           <div className="top">
             <div>
-              <h1>{team ? team.name : system.headline}</h1>
+              <h1 className={team ? "withlogo" : undefined}>{team && <Logo team={team} h={56} />}{team ? team.name : system.headline}</h1>
               <p className="sub">
                 {team ? `${system.headline}. ` : ""}{system.blurb} {data.live ? `Live ${league.season} standings, updated ${fmtDate(data.asOf)}.` : `${league.season} standings through ${fmtDate(data.asOf)}.`}
               </p>
@@ -123,7 +124,7 @@ export default async function Page({ params }: Props) {
                 <h2>Biggest movers</h2>
                 {m.length ? m.map((t) => (
                   <Link key={t.ab} href={teamHref(t.ab)} className="mv">
-                    <span className="sw" style={{ background: t.color }} />
+                    <Logo team={t} h={32} />
                     <div><b>{t.name}</b><small>{`${ord(t.rankActual)} → ${ord(t.rankAlt)} · ${t.actual} → ${t.alt} pts · ${t.o.rw} of ${t.o.rw + t.o.otw + t.o.sow} wins in regulation`}</small></div>
                     <span className={`d ${t.delta > 0 ? "up" : "down"}`}>{t.delta > 0 ? "▲" : "▼"}{Math.abs(t.delta)}</span>
                   </Link>
@@ -150,7 +151,7 @@ export default async function Page({ params }: Props) {
                   {(team ? standings(data, system.w, "league") : rows).map((t) => (
                     <tr key={t.ab} className={team?.ab === t.ab ? "hl" : undefined}>
                       <td>{t.rankAlt}</td>
-                      <td className="tm"><Link href={teamHref(t.ab)}><i style={{ background: t.color }} />{t.name}</Link>{t.inAlt && <span className="pin" title="Playoff spot">P</span>}</td>
+                      <td className="tm"><Link href={teamHref(t.ab)}><Logo team={t} h={22} />{t.name}</Link>{t.inAlt && <span className="pin" title="Playoff spot">P</span>}</td>
                       <td className="hide-s">{t.gp}</td><td>{t.o.rw}</td><td>{t.o.otw + t.o.sow}</td><td>{t.o.otl + t.o.sol}</td><td className="hide-s">{t.o.rl}</td>
                       <td className="big">{t.alt}</td><td>{t.actual}</td>
                       <td className={`d ${t.delta > 0 ? "up" : t.delta < 0 ? "down" : "flat"}`}>{t.delta ? `${t.delta > 0 ? "▲" : "▼"}${Math.abs(t.delta)}` : "–"}</td>

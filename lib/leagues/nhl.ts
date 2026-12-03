@@ -3,6 +3,7 @@ import { sortBy } from "../standings";
 import snapshot from "./nhl-snapshot.json";
 
 const API = "https://api-web.nhle.com/v1/standings/now";
+const logoUrl = (ab: string, v: "light" | "dark") => `https://assets.nhle.com/logos/nhl/svg/${ab}_${v}.svg`;
 
 export const NHL_COLORS: Record<string, string> = {
   OTT: "#C52032", FLA: "#C8102E", TBL: "#002868", BOS: "#FFB81C", MTL: "#AF1E2D", BUF: "#003087", TOR: "#00205B", DET: "#CE1126",
@@ -28,6 +29,7 @@ export function fromApi(s: any): Team {
     gf: s.goalFor,
     ga: s.goalAgainst,
     color: NHL_COLORS[ab] ?? "#888888",
+    logo: { light: s.teamLogo ?? logoUrl(ab, "light"), dark: s.teamLogoDark ?? logoUrl(ab, "dark") },
     o: { rw, otw: row - rw, sow, otl: s.otLosses - sol, sol, rl: s.losses },
   };
 }
@@ -39,6 +41,7 @@ function fromSnapshot(): LeagueData {
     return {
       ab: t.ab, name: t.name, short, conf: t.conf, div: t.div, gp: t.gp, gf: t.gf, ga: t.ga,
       color: NHL_COLORS[t.ab] ?? "#888888",
+      logo: { light: logoUrl(t.ab, "light"), dark: logoUrl(t.ab, "dark") },
       o: { rw: t.rw, otw: t.row - t.rw, sow: t.w - t.row, otl: t.otl, sol: 0, rl: t.l },
     };
   });
