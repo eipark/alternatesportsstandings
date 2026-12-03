@@ -8,6 +8,7 @@ import { SystemPicker } from "@/components/SystemPicker";
 import { ShareBar } from "@/components/ShareBar";
 import { Slope } from "@/components/Slope";
 import { Logo } from "@/components/Logo";
+import { scopeCaption, teamCaption } from "@/lib/captions";
 import type { LeagueData } from "@/lib/types";
 
 export const revalidate = 1800;
@@ -16,12 +17,6 @@ type Props = { params: Promise<{ league: string; system: string; view?: string[]
 
 const fmtDate = (iso: string) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 
-function caption(data: LeagueData, sysName: string, scopeId: string, rows: Row[]) {
-  const scope = data.league.scopes.find((s) => s.id === scopeId)!;
-  const m = movers(rows, 1)[0];
-  if (!m) return `If the NHL used ${sysName} points, the ${scope.long} order wouldn't change.`;
-  return `If the NHL used ${sysName} points, the ${m.name} would ${m.delta > 0 ? "climb" : "fall"} ${Math.abs(m.delta)} spot${Math.abs(m.delta) > 1 ? "s" : ""} in the ${scope.long} (${ord(m.rankActual)} → ${ord(m.rankAlt)}).`;
-}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { league, system, view } = await params;
@@ -33,11 +28,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? `${data.teams.find((t) => t.ab === v0.team)?.name ?? v0.team} under ${r.system.name}`
     : `${r.system.headline}: ${r.league.scopes.find((s) => s.id === v0.scope)?.long}`;
   const image = cardPath(r.league.id, r.system.slug, r.view, "og");
+  // Link previews lead with the result, including who moves into or out of a playoff spot.
+  const teamRow = v0.kind === "team" ? standings(data, r.system.w, "league").find((t) => t.ab === v0.team) : undefined;
+  const description = teamRow
+    ? teamCaption(teamRow, r.system.headline)
+    : v0.kind === "scope"
+      ? scopeCaption(standings(data, r.system.w, v0.scope), r.league.scopes.find((s) => s.id === v0.scope)!.long, r.system.headline)
+      : r.system.blurb;
   return {
     title,
-    description: r.system.blurb,
-    openGraph: { title, description: r.system.blurb, images: [{ url: image, width: 1200, height: 630 }] },
-    twitter: { card: "summary_large_image", title, description: r.system.blurb, images: [image] },
+    description,
+    openGraph: { title, description, images: [{ url: image, width: 1200, height: 630 }] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 
@@ -57,11 +59,7 @@ export default async function Page({ params }: Props) {
   const teamHref = (ab: string) => viewPath(league.id, system.slug, { kind: "team", team: ab });
   const swaps = playoffSwaps(data, system.w);
   const m = movers(rows);
-  let cap = "";
-  if (team) {
-    const po = team.inAlt !== team.inActual ? (team.inAlt ? ", and they'd make the playoffs" : ", and they'd miss the playoffs") : "";
-    cap = `If the NHL used ${system.name} points, the ${team.name} would have ${team.alt} points (not ${team.actual}) and rank ${ord(team.rankAlt)} in the league${po}.`;
-  } else cap = caption(data, system.name, scopeId, rows);
+  let cap = team ? teamCaption(team, system.headline) : scopeCaption(rows, league.scopes.find((x) => x.id === scopeId)!.long, system.headline);
   cap += ` #NHL`;
 
   return (
