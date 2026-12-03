@@ -1,3 +1,4 @@
+import { imageVersion } from "@/lib/brand";
 import { Brand } from "@/components/Brand";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = v0.kind === "team"
     ? `${data.teams.find((t) => t.ab === v0.team)?.name ?? v0.team} under ${r.system.name}`
     : `${r.system.headline}: ${r.league.scopes.find((s) => s.id === v0.scope)?.long}`;
-  const image = cardPath(r.league.id, r.system.slug, r.view, "og");
+  const image = `${cardPath(r.league.id, r.system.slug, r.view, "og")}&v=${imageVersion(data.asOf)}`;
   // Link previews lead with the result, including who moves into or out of a playoff spot.
   const teamRow = v0.kind === "team" ? standings(data, r.system.w, "league").find((t) => t.ab === v0.team) : undefined;
   const description = teamRow

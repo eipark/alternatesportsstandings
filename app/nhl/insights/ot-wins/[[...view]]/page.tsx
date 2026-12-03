@@ -1,3 +1,4 @@
+import { imageVersion } from "@/lib/brand";
 import { Brand } from "@/components/Brand";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!v) return {};
   const title = v.team ? `${seasonLabel(v.team.year)} ${v.team.name}: real or fool's gold?` : TITLE;
   const description = v.team ? teamCaption(v.team) : DESC;
-  const image = otCardPath({ team: v.team }, "og");
+  const image = `${otCardPath({ team: v.team }, "og")}&v=${imageVersion()}`;
   return {
     title, description,
     openGraph: { title, description, images: [{ url: image, width: 1200, height: 630 }] },
