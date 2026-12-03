@@ -14,11 +14,11 @@ function List({ title, rows, empty = "None yet" }: { title: string; rows: [strin
     <div className="panel">
       <h2 style={{ fontSize: 20 }}>{title}</h2>
       {rows.length === 0 ? <p className="sub">{empty}</p> : (
-        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 15 }}>
+        <table className="mini" style={{ width: "100%", borderCollapse: "collapse", fontSize: 15 }}>
           <tbody>{rows.map(([k, n]) => (
             <tr key={k} style={{ borderTop: "1px solid var(--line)" }}>
-              <td style={{ padding: "6px 0", wordBreak: "break-all" }}>{k}</td>
-              <td style={{ padding: "6px 0", textAlign: "right", fontVariantNumeric: "tabular-nums", fontWeight: 700 }}>{n.toLocaleString()}</td>
+              <td style={{ textAlign: "left", whiteSpace: "normal", wordBreak: "break-all" }}>{k}</td>
+              <td style={{ textAlign: "right", paddingLeft: 12, fontVariantNumeric: "tabular-nums", fontWeight: 700 }}>{n.toLocaleString()}</td>
             </tr>
           ))}</tbody>
         </table>
