@@ -3,14 +3,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { resolve, viewPath, cardPath } from "@/lib/view";
-import { PRESETS } from "@/lib/systems";
 import { movers, ord, playoffSwaps, standings, type Row } from "@/lib/standings";
 import { SystemPicker } from "@/components/SystemPicker";
 import { ShareBar } from "@/components/ShareBar";
 import { Slope } from "@/components/Slope";
 import { Logo } from "@/components/Logo";
 import { scopeCaption, teamCaption } from "@/lib/captions";
-import type { LeagueData } from "@/lib/types";
+import type { LeagueData, Team } from "@/lib/types";
+
+const sum = (t: Team, keys: string[]) => keys.reduce((s, k) => s + (t.o[k] ?? 0), 0);
 
 export const revalidate = 1800;
 
@@ -60,8 +61,9 @@ export default async function Page({ params }: Props) {
   const teamHref = (ab: string) => viewPath(league.id, system.slug, { kind: "team", team: ab });
   const swaps = playoffSwaps(data, system.w);
   const m = movers(rows);
+  const parts = system.parts ?? league.parts;
   let cap = team ? teamCaption(team, system.headline) : scopeCaption(rows, league.scopes.find((x) => x.id === scopeId)!.long, system.headline);
-  cap += ` #NHL`;
+  cap += ` ${league.hashtag}`;
 
   return (
     <>
@@ -76,7 +78,7 @@ export default async function Page({ params }: Props) {
                 {team ? `${system.headline}. ` : ""}{system.blurb} {data.live ? `Live ${league.season} standings, updated ${fmtDate(data.asOf)}.` : `${league.season} standings through ${fmtDate(data.asOf)}.`}
               </p>
             </div>
-            <SystemPicker presets={PRESETS.map(({ slug, name }) => ({ slug, name }))} current={system.slug} weights={system.w} base={base} />
+            <SystemPicker presets={league.presets.map(({ slug, name }) => ({ slug, name }))} current={system.slug} weights={system.w} fields={league.custom} base={base} />
           </div>
           <nav className="ctl scopes" aria-label="View">
             <span className="lbl">View</span>
@@ -95,22 +97,26 @@ export default async function Page({ params }: Props) {
             <section className="grid">
               <div className="panel teamhero">
                 <div className="pts">
-                  <div><span>Actual</span><b className="mute">{team.actual}</b></div>
+                  <div><span>{league.perGame ? "Record" : "Actual"}</span><b className="mute">{team.actualText}</b></div>
                   <div className="arrow">→</div>
-                  <div><span>{system.name}</span><b>{team.alt}</b></div>
+                  <div><span>{league.perGame ? `${system.name} pts/game` : system.name}</span><b>{team.altText}</b></div>
                 </div>
                 <p className="ranks">
-                  {`${ord(team.rankActual)} → ${ord(team.rankAlt)} in the NHL. `}
+                  {`${ord(team.rankActual)} → ${ord(team.rankAlt)} in the ${league.name}. `}
                   {team.inAlt && !team.inActual ? <strong className="up">Into the playoffs.</strong> : !team.inAlt && team.inActual ? <strong className="down">Out of the playoffs.</strong> : team.inAlt ? "Still a playoff team." : "Still outside the playoffs."}
                 </p>
                 <table className="mini">
                   <tbody>
-                    <tr><td>Regulation wins</td><td>{team.o.rw}</td></tr>
-                    <tr><td>OT wins</td><td>{team.o.otw}</td></tr>
-                    <tr><td>Shootout wins</td><td>{team.o.sow}</td></tr>
-                    <tr><td>OT losses</td><td>{team.o.otl}</td></tr>
-                    <tr><td>Shootout losses</td><td>{team.o.sol}</td></tr>
-                    <tr><td>Regulation losses</td><td>{team.o.rl}</td></tr>
+                    {league.id === "nhl" ? (
+                      <>
+                        <tr><td>Regulation wins</td><td>{team.o.rw}</td></tr>
+                        <tr><td>OT wins</td><td>{team.o.otw}</td></tr>
+                        <tr><td>Shootout wins</td><td>{team.o.sow}</td></tr>
+                        <tr><td>OT losses</td><td>{team.o.otl}</td></tr>
+                        <tr><td>Shootout losses</td><td>{team.o.sol}</td></tr>
+                        <tr><td>Regulation losses</td><td>{team.o.rl}</td></tr>
+                      </>
+                    ) : parts.map((p) => <tr key={p.abbr}><td>{p.label}</td><td>{sum(team, p.keys)}</td></tr>)}
                   </tbody>
                 </table>
               </div>
@@ -119,13 +125,13 @@ export default async function Page({ params }: Props) {
             </section>
           ) : (
             <div className="grid">
-              <section className="panel"><Slope rows={rows} altName={system.name} teamHref={teamHref} /></section>
+              <section className="panel"><Slope rows={rows} altName={system.name} teamHref={teamHref} actualUnit={league.perGame ? "record" : "pts"} altUnit={league.perGame ? "pts/game" : "pts"} /></section>
               <aside>
                 <h2>Biggest movers</h2>
                 {m.length ? m.map((t) => (
                   <Link key={t.ab} href={teamHref(t.ab)} className="mv">
                     <Logo team={t} h={32} />
-                    <div><b>{t.name}</b><small>{`${ord(t.rankActual)} → ${ord(t.rankAlt)} · ${t.actual} → ${t.alt} pts · ${t.o.rw} of ${t.o.rw + t.o.otw + t.o.sow} wins in regulation`}</small></div>
+                    <div><b>{t.name}</b><small>{[`${ord(t.rankActual)} → ${ord(t.rankAlt)}`, league.perGame ? `${t.actualText} · ${t.altText} pts/game` : `${t.actual} → ${t.alt} pts`, league.moverNote?.(t)].filter(Boolean).join(" · ")}</small></div>
                     <span className={`d ${t.delta > 0 ? "up" : "down"}`}>{t.delta > 0 ? "▲" : "▼"}{Math.abs(t.delta)}</span>
                   </Link>
                 )) : <p className="sub">No team changes places in this view.</p>}
@@ -134,7 +140,7 @@ export default async function Page({ params }: Props) {
                   const inn = swaps.in.filter((t) => t.conf === c), out = swaps.out.filter((t) => t.conf === c);
                   return (
                     <p key={c} className="po"><b>{c === "E" ? "East" : "West"}:</b>{" "}
-                      {inn.length + out.length ? <>{inn.map((t) => <Link key={t.ab} href={teamHref(t.ab)} className="tag in">▲ {t.ab} in</Link>)}{out.map((t) => <Link key={t.ab} href={teamHref(t.ab)} className="tag out">▼ {t.ab} out</Link>)}</> : "Same 8 teams make it."}
+                      {inn.length + out.length ? <>{inn.map((t) => <Link key={t.ab} href={teamHref(t.ab)} className="tag in">▲ {t.ab} in</Link>)}{out.map((t) => <Link key={t.ab} href={teamHref(t.ab)} className="tag out">▼ {t.ab} out</Link>)}</> : `Same ${swaps.size[c]} teams ${league.perGame ? "hold top-6 seeds" : "make it"}.`}
                     </p>
                   );
                 })}
@@ -143,17 +149,17 @@ export default async function Page({ params }: Props) {
           )}
 
           <section style={{ marginTop: 36 }}>
-            <h2>{team ? "NHL standings" : `${league.scopes.find((x) => x.id === scopeId)!.long} standings`}</h2>
+            <h2>{team ? `${league.name} standings` : `${league.scopes.find((x) => x.id === scopeId)!.long} standings`}</h2>
             <div className="scroll">
               <table>
-                <thead><tr><th>#</th><th>Team</th><th className="hide-s">GP</th><th title="Regulation wins">RW</th><th title="Overtime and shootout wins">OT/SO W</th><th title="Overtime and shootout losses">OT/SO L</th><th className="hide-s" title="Regulation losses">RL</th><th>{system.name}</th><th>Actual</th><th>Rank Δ</th></tr></thead>
+                <thead><tr><th>#</th><th>Team</th><th className="hide-s">GP</th>{parts.map((p) => <th key={p.abbr} className={p.hideS ? "hide-s" : undefined} title={p.label}>{p.abbr}</th>)}<th>{league.perGame ? `${system.name} (pts/game)` : system.name}</th><th>{league.perGame ? "Record" : "Actual"}</th><th>Rank Δ</th></tr></thead>
                 <tbody>
                   {(team ? standings(data, system.w, "league") : rows).map((t) => (
                     <tr key={t.ab} className={team?.ab === t.ab ? "hl" : undefined}>
                       <td>{t.rankAlt}</td>
                       <td className="tm"><Link href={teamHref(t.ab)}><Logo team={t} h={22} />{t.name}</Link>{t.inAlt && <span className="pin" title="Playoff spot">P</span>}</td>
-                      <td className="hide-s">{t.gp}</td><td>{t.o.rw}</td><td>{t.o.otw + t.o.sow}</td><td>{t.o.otl + t.o.sol}</td><td className="hide-s">{t.o.rl}</td>
-                      <td className="big">{t.alt}</td><td>{t.actual}</td>
+                      <td className="hide-s">{t.gp}</td>{parts.map((p) => <td key={p.abbr} className={p.hideS ? "hide-s" : undefined}>{sum(t, p.keys)}</td>)}
+                      <td className="big">{t.altText}</td><td>{t.actualText}</td>
                       <td className={`d ${t.delta > 0 ? "up" : t.delta < 0 ? "down" : "flat"}`}>{t.delta ? `${t.delta > 0 ? "▲" : "▼"}${Math.abs(t.delta)}` : "–"}</td>
                     </tr>
                   ))}
@@ -161,7 +167,7 @@ export default async function Page({ params }: Props) {
               </table>
             </div>
             <p className="note">
-              Data: {data.live ? "NHL standings API" : "standings snapshot"}. Ties broken by games played, regulation wins, then goal differential. P marks a playoff spot under {system.name} using the NHL format: top 3 in each division plus 2 wild cards per conference.
+              Data: {league.notes.source(data.live)}. {league.notes.tiebreak} P marks a playoff spot under {system.name} using {league.notes.playoffs}.
             </p>
           </section>
         </div>

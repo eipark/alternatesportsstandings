@@ -1,5 +1,6 @@
 import type { LeagueData, LeagueDef, Team } from "../types";
-import { sortBy } from "../standings";
+import { points, sortBy } from "../standings";
+import { parseSystem, PRESETS } from "../systems";
 import snapshot from "./nhl-snapshot.json";
 
 const API = "https://api-web.nhle.com/v1/standings/now";
@@ -90,4 +91,23 @@ export const NHL: LeagueDef = {
     return inn;
   },
   load,
+  presets: PRESETS,
+  parseSystem,
+  custom: [["rw", "Reg win"], ["otw", "OT/SO win"], ["otl", "OT/SO loss"], ["rl", "Reg loss"]],
+  parts: [
+    { label: "Reg wins", abbr: "RW", keys: ["rw"], color: "#4f86ff" },
+    { label: "OT/SO wins", abbr: "OT/SO W", keys: ["otw", "sow"], color: "#8fb0ff" },
+    { label: "OT/SO losses", abbr: "OT/SO L", keys: ["otl", "sol"], color: "#ff9aa2" },
+    { label: "Reg losses", abbr: "RL", keys: ["rl"], color: "#ff4d5a", hideS: true },
+  ],
+  actualText: (t) => String(points(t, NHL.base)),
+  actualLabel: "Actual points",
+  barBy: "games",
+  hashtag: "#NHL",
+  notes: {
+    source: (live) => (live ? "NHL standings API" : "standings snapshot"),
+    tiebreak: "Ties broken by games played, regulation wins, then goal differential.",
+    playoffs: "the NHL format: top 3 in each division plus 2 wild cards per conference",
+  },
+  moverNote: (t) => `${t.o.rw} of ${t.o.rw + t.o.otw + t.o.sow} wins in regulation`,
 };

@@ -1,8 +1,7 @@
 /* Share-card layouts rendered by next/og (Satori). Satori supports flexbox only:
    every element with more than one child needs display:flex. */
 import type React from "react";
-import type { LeagueData } from "./types";
-import type { PointSystem } from "./systems";
+import type { LeagueData, PointSystem, Team } from "./types";
 import { movers, ord, standings, type Row } from "./standings";
 import type { View } from "./view";
 import { markDataUrl } from "./brand";
@@ -35,6 +34,7 @@ function Mark({ logo, color, h }: { logo?: string; color: string; h: number }) {
   return <div style={{ width: 10, height: h, background: color }} />;
 }
 
+const sum = (t: Team, keys: string[]) => keys.reduce((s, k) => s + (t.o[k] ?? 0), 0);
 const fmtDate = (iso: string) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
 function Delta({ d, size }: { d: number; size: number }) {
@@ -52,7 +52,6 @@ function Delta({ d, size }: { d: number; size: number }) {
 }
 
 function Frame({ w, h, children, data, sys }: { w: number; h: number; children: React.ReactNode; data: LeagueData; sys: PointSystem }) {
-  const s = sys.w;
   return (
     <div style={{ width: w, height: h, display: "flex", flexDirection: "column", background: C.bg, color: C.ice, fontFamily: "Barlow", position: "relative" }}>
       <div style={{ display: "flex", height: 14, width: "100%" }}>
@@ -64,7 +63,7 @@ function Frame({ w, h, children, data, sys }: { w: number; h: number; children: 
       </div>
       <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "0 60px" }}>{children}</div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", margin: "0 60px", padding: "20px 0 32px", borderTop: `2px solid ${C.rule}`, fontFamily: D, fontWeight: 600, fontSize: 28 }}>
-        <span style={{ color: C.mute }}>{s.sow === s.otw && s.sol === s.otl ? `${s.rw} reg win · ${s.otw} OT/SO win · ${s.otl} OT/SO loss · ${s.rl} reg loss` : `${s.rw} reg W · ${s.otw} OT W · ${s.sow} SO W · ${s.otl} OT L · ${s.sol} SO L · ${s.rl} reg L`}</span>
+        <span style={{ color: C.mute }}>{sys.footer}</span>
         <BrandTag after={`thru ${fmtDate(data.asOf)}`} />
       </div>
     </div>
@@ -85,6 +84,7 @@ function scopeCard(data: LeagueData, sys: PointSystem, scopeId: string, format: 
   const scope = data.league.scopes.find((s) => s.id === scopeId)!;
   const rows = standings(data, sys.w, scopeId);
   const kicker = `${scope.long} · ${data.league.season}`;
+  const parts = sys.parts ?? data.league.parts;
 
   if (format === "og") {
     const m = movers(rows, 5);
@@ -120,9 +120,9 @@ function scopeCard(data: LeagueData, sys: PointSystem, scopeId: string, format: 
       <Title kicker={kicker} title={sys.headline} size={88} />
       <div style={{ display: "flex", marginTop: 30, fontFamily: D, fontWeight: 600, fontSize: 24, color: C.mute, height: rh * 0.6, alignItems: "center" }}>
         <div style={{ width: 110 }} />
-        <div style={{ flex: 1 }}>{n <= 16 ? "TEAM   (REG W · OT/SO W · OT/SO L · REG L)" : "TEAM"}</div>
-        <div style={{ width: 150, display: "flex", justifyContent: "flex-end" }}>{`${sys.name.toUpperCase()}`}</div>
-        <div style={{ width: 130, display: "flex", justifyContent: "flex-end" }}>ACTUAL</div>
+        <div style={{ flex: 1 }}>{n <= 16 ? `TEAM   (${parts.map((p) => p.abbr.toUpperCase().replace(/^RW$/, "REG W").replace(/^RL$/, "REG L")).join(" · ")})` : "TEAM"}</div>
+        <div style={{ width: 150, display: "flex", justifyContent: "flex-end" }}>{data.league.perGame ? "PTS/GAME" : sys.name.length > 10 ? "POINTS" : sys.name.toUpperCase()}</div>
+        <div style={{ width: 130, display: "flex", justifyContent: "flex-end" }}>{data.league.perGame ? "RECORD" : "ACTUAL"}</div>
         <div style={{ width: 110, display: "flex", justifyContent: "flex-end" }}>RANK</div>
       </div>
       {rows.map((r, i) => (
@@ -133,7 +133,7 @@ function scopeCard(data: LeagueData, sys: PointSystem, scopeId: string, format: 
             <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center" }}>
               <span style={{ fontFamily: D, fontWeight: 800, fontSize: fs, lineHeight: 1, whiteSpace: "nowrap" }}>{label(r)}</span>
               <div style={{ display: "flex", gap: 14, marginTop: 6, fontFamily: D, fontSize: Math.max(22, fs * 0.45), lineHeight: 1 }}>
-                <span style={{ fontWeight: 600, color: C.mute }}>{`${r.o.rw}-${r.o.otw + r.o.sow}-${r.o.otl + r.o.sol}-${r.o.rl}`}</span>
+                <span style={{ fontWeight: 600, color: C.mute }}>{parts.map((p) => sum(r, p.keys)).join("-")}</span>
                 {r.inAlt && !r.inActual && <span style={{ fontWeight: 800, color: C.up }}>INTO THE PLAYOFFS</span>}
                 {!r.inAlt && r.inActual && <span style={{ fontWeight: 800, color: C.down }}>OUT OF THE PLAYOFFS</span>}
               </div>
@@ -145,8 +145,8 @@ function scopeCard(data: LeagueData, sys: PointSystem, scopeId: string, format: 
               {!r.inAlt && r.inActual && <span style={{ fontFamily: D, fontWeight: 800, fontSize: fs * 0.5, color: C.down }}>OUT OF THE PLAYOFFS</span>}
             </div>
           )}
-          <div style={{ width: 150, display: "flex", justifyContent: "flex-end", fontFamily: D, fontWeight: 800, fontSize: fs * 1.05 }}>{r.alt}</div>
-          <div style={{ width: 130, display: "flex", justifyContent: "flex-end", fontFamily: D, fontWeight: 600, fontSize: fs * 0.75, color: C.mute }}>{r.actual}</div>
+          <div style={{ width: 150, display: "flex", justifyContent: "flex-end", fontFamily: D, fontWeight: 800, fontSize: fs * (r.altText.length > 3 ? 0.85 : 1.05) }}>{r.altText}</div>
+          <div style={{ width: 130, display: "flex", justifyContent: "flex-end", fontFamily: D, fontWeight: 600, fontSize: fs * 0.75, color: C.mute }}>{r.actualText}</div>
           <div style={{ width: 110, display: "flex", justifyContent: "flex-end" }}><Delta d={r.delta} size={fs * 0.75} /></div>
         </div>
       ))}
@@ -177,9 +177,13 @@ function teamCard(data: LeagueData, sys: PointSystem, ab: string, format: Format
       <div style={{ fontFamily: D, fontWeight: 800, fontSize: og ? 72 : 80, whiteSpace: "nowrap", marginTop: 8 }}>{`${ord(a)} → ${ord(b)}`}</div>
     </div>
   );
-  const parts: [string, number, string][] = [
-    ["Reg wins", t.o.rw, C.up], ["OT/SO wins", t.o.otw + t.o.sow, "#8fb0ff"], ["OT/SO losses", t.o.otl + t.o.sol, "#ff9aa2"], ["Reg losses", t.o.rl, C.down],
-  ];
+  // Each part: legend label, bar size (games, or points where parts overlap), colour.
+  const byPts = data.league.barBy === "points";
+  const parts: [string, number, string][] = (sys.parts ?? data.league.parts).map((p) => [
+    `${p.label} ${sum(t, p.keys)}`,
+    byPts ? p.keys.reduce((s, k) => s + (t.o[k] ?? 0) * (sys.w[k] ?? 0), 0) : sum(t, p.keys),
+    p.color,
+  ]);
 
   return (
     <Frame w={w} h={h} data={data} sys={sys}>
@@ -192,16 +196,16 @@ function teamCard(data: LeagueData, sys: PointSystem, ab: string, format: Format
       </div>
       <div style={{ display: "flex", gap: og ? 40 : 0, marginTop: og ? 16 : 50, alignItems: "flex-end" }}>
         <div style={{ display: "flex", flexDirection: "column", width: og ? 300 : 440 }}>
-          <span style={{ fontFamily: D, fontWeight: 600, fontSize: 32, color: C.mute }}>ACTUAL POINTS</span>
-          <span style={{ fontFamily: D, fontWeight: 800, fontSize: big, lineHeight: 1, color: C.mute }}>{t.actual}</span>
+          <span style={{ fontFamily: D, fontWeight: 600, fontSize: 32, color: C.mute }}>{data.league.actualLabel.toUpperCase()}</span>
+          <span style={{ fontFamily: D, fontWeight: 800, fontSize: t.actualText.length > 3 ? Math.round(big * 0.72) : big, lineHeight: big / (t.actualText.length > 3 ? Math.round(big * 0.72) : big), color: C.mute }}>{t.actualText}</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", width: og ? 300 : 440 }}>
-          <span style={{ fontFamily: D, fontWeight: 600, fontSize: 32, color: C.mute }}>{`${sys.name.toUpperCase()} POINTS`}</span>
-          <span style={{ fontFamily: D, fontWeight: 800, fontSize: big, lineHeight: 1 }}>{t.alt}</span>
+          <span style={{ fontFamily: D, fontWeight: 600, fontSize: 32, color: C.mute }}>{data.league.perGame ? `${sys.name.toUpperCase()} PTS/GAME` : `${sys.name.toUpperCase()} POINTS`}</span>
+          <span style={{ fontFamily: D, fontWeight: 800, fontSize: t.altText.length > 3 ? Math.round(big * 0.72) : big, lineHeight: big / (t.altText.length > 3 ? Math.round(big * 0.72) : big) }}>{t.altText}</span>
         </div>
         {og && (
           <div style={{ display: "flex", flexDirection: "column", flex: 1, gap: 6, paddingBottom: 20 }}>
-            <div style={{ fontFamily: D, fontWeight: 600, fontSize: 30, color: C.mute }}>IN THE NHL</div>
+            <div style={{ fontFamily: D, fontWeight: 600, fontSize: 30, color: C.mute }}>{`IN THE ${data.league.name}`}</div>
             <div style={{ display: "flex", alignItems: "center", gap: 18, fontFamily: D, fontWeight: 800, fontSize: 64 }}>{`${ord(t.rankActual)} → ${ord(t.rankAlt)}`}<Delta d={t.delta} size={40} /></div>
             <div style={{ fontFamily: D, fontWeight: 800, fontSize: 36, color: verdict[1] }}>{verdict[0]}</div>
           </div>
@@ -210,18 +214,18 @@ function teamCard(data: LeagueData, sys: PointSystem, ab: string, format: Format
       {!og ? (
         <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
           <div style={{ display: "flex", gap: 40, marginTop: 50 }}>
-            <Tile label="IN THE NHL" a={t.rankActual} b={t.rankAlt} d={t.delta} />
+            <Tile label={`IN THE ${data.league.name}`} a={t.rankActual} b={t.rankAlt} d={t.delta} />
             <Tile label={`IN THE ${t.div.toUpperCase()}`} a={dv.rankActual} b={dv.rankAlt} d={dv.delta} />
           </div>
           <div style={{ fontFamily: D, fontWeight: 600, fontSize: 30, color: C.mute, marginTop: 56 }}>HOW THEY GOT THEIR POINTS</div>
           <div style={{ display: "flex", height: 56, marginTop: 14, gap: 4 }}>
             {parts.filter((p) => p[1] > 0).map(([l, v, c]) => <div key={l} style={{ flex: v, background: c }} />)}
           </div>
-          <div style={{ display: "flex", gap: 36, marginTop: 20, fontFamily: D, fontWeight: 600, fontSize: 30 }}>
+          <div style={{ display: "flex", gap: 36, marginTop: 20, fontFamily: D, fontWeight: 600, fontSize: 30, flexWrap: "wrap", rowGap: 12 }}>
             {parts.map(([l, v, c]) => (
               <div key={l} style={{ display: "flex", alignItems: "center", gap: 10 }}>
                 <div style={{ width: 22, height: 22, background: c }} />
-                <span>{`${l} ${v}`}</span>
+                <span>{l}</span>
               </div>
             ))}
           </div>

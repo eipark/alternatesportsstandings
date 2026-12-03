@@ -13,7 +13,7 @@ export function playoffLine(t: Row): string {
 /** `headline` is the system's lead-in, e.g. "If the NHL went 3-2-1-0". */
 export function teamCaption(t: Row, headline: string): string {
   const move = t.delta ? `, ${t.delta > 0 ? "up" : "down"} ${spots(Math.abs(t.delta))} from ${ord(t.rankActual)}` : "";
-  return `${headline}, the ${t.name} would have ${t.alt} points (not ${t.actual}) and rank ${ord(t.rankAlt)} in the league${move}. ${playoffLine(t)}`;
+  return `${headline}, the ${t.name} ${t.actualText.includes("-") ? `would average ${t.altText} points a game from their ${t.actualText} record` : `would have ${t.alt} points (not ${t.actualText})`} and rank ${ord(t.rankAlt)} in the league${move}. ${playoffLine(t)}`;
 }
 
 /** Caption for a league/conference/division view: the biggest mover, then who moves into or out of a playoff spot. */
