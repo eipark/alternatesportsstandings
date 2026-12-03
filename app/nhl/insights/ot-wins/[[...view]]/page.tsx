@@ -1,3 +1,4 @@
+import { Brand } from "@/components/Brand";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -75,6 +76,7 @@ export default async function Page({ params }: Props) {
       <div className="rink" />
       <header className="band">
         <div className="wrap">
+          <Brand />
           <p className="crumb"><Link href="/nhl/3-2-1-0">Alternate standings</Link> / Insights</p>
           <div className="top">
             <div>

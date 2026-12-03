@@ -1,6 +1,7 @@
 /* Share cards for the OT/SO insight page, rendered by next/og (Satori: flexbox only,
    every element with more than one child needs display:flex). Same look as lib/cards.tsx. */
 import type React from "react";
+import { BrandTag } from "./cards";
 import { EFFECTS, LEAGUE_SHARE, RESULTS, isFoolsGold, ord, pct, seasonLabel, type TeamSeason } from "./otPlayoffs";
 
 export const OT_SIZES = { og: [1200, 630], post: [1080, 1350] } as const;
@@ -16,9 +17,9 @@ function Frame({ w, h, foot, children }: { w: number; h: number; foot: string; c
         <div style={{ width: "33%", background: C.blue }} /><div style={{ width: "13%" }} /><div style={{ width: "8%", background: C.red }} /><div style={{ width: "13%" }} /><div style={{ width: "33%", background: C.blue }} />
       </div>
       <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "0 60px" }}>{children}</div>
-      <div style={{ display: "flex", justifyContent: "space-between", margin: "0 60px", padding: "26px 0 40px", borderTop: `2px solid ${C.rule}`, fontFamily: D, fontWeight: 600, fontSize: 28 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", margin: "0 60px", padding: "20px 0 32px", borderTop: `2px solid ${C.rule}`, fontFamily: D, fontWeight: 600, fontSize: 28 }}>
         <span style={{ color: C.mute }}>{foot}</span>
-        <span>ALT STANDINGS</span>
+        <BrandTag />
       </div>
     </div>
   );

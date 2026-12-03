@@ -5,6 +5,20 @@ import type { LeagueData } from "./types";
 import type { PointSystem } from "./systems";
 import { movers, ord, standings, type Row } from "./standings";
 import type { View } from "./view";
+import { markDataUrl } from "./brand";
+
+const MARK = markDataUrl({ shape: "circle" });
+/** Footer brand: winking-ass badge + ASS wordmark. */
+export function BrandTag({ after }: { after?: string }) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+      {after ? <span style={{ color: "#8c98b2", marginRight: 8 }}>{after}</span> : null}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={MARK} width={44} height={44} alt="" />
+      <span style={{ fontWeight: 800, fontSize: 34, letterSpacing: -0.5 }}>ASS</span>
+    </div>
+  );
+}
 
 export type Logos = Record<string, string>;
 
@@ -49,9 +63,9 @@ function Frame({ w, h, children, data, sys }: { w: number; h: number; children: 
         <div style={{ width: "33%", background: C.blue }} />
       </div>
       <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "0 60px" }}>{children}</div>
-      <div style={{ display: "flex", justifyContent: "space-between", margin: "0 60px", padding: "26px 0 40px", borderTop: `2px solid ${C.rule}`, fontFamily: D, fontWeight: 600, fontSize: 28 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", margin: "0 60px", padding: "20px 0 32px", borderTop: `2px solid ${C.rule}`, fontFamily: D, fontWeight: 600, fontSize: 28 }}>
         <span style={{ color: C.mute }}>{s.sow === s.otw && s.sol === s.otl ? `${s.rw} reg win · ${s.otw} OT/SO win · ${s.otl} OT/SO loss · ${s.rl} reg loss` : `${s.rw} reg W · ${s.otw} OT W · ${s.sow} SO W · ${s.otl} OT L · ${s.sol} SO L · ${s.rl} reg L`}</span>
-        <span>{`thru ${fmtDate(data.asOf)}`}</span>
+        <BrandTag after={`thru ${fmtDate(data.asOf)}`} />
       </div>
     </div>
   );

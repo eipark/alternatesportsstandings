@@ -116,3 +116,12 @@ h1.withlogo{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   .ranks{font-size:16px;margin:8px 0 12px}
   h2{font-size:22px}
 }
+/* Brand lockup (winking ass + ASS wordmark) */
+.brand{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;text-decoration:none;color:var(--ink)}
+.brand-mark{display:block;width:40px;height:40px;flex:none}
+.brand-mark svg{display:block;width:100%;height:100%}
+.brand-word{display:flex;flex-direction:column;line-height:1;font-family:var(--f-display),sans-serif}
+.brand-word b{font-weight:800;font-size:26px;letter-spacing:-.01em}
+.brand-word small{font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:2px}
+.brand:hover .brand-word b{color:var(--down)}
+@media(max-width:640px){.brand{margin-bottom:10px}.brand-mark{width:32px;height:32px}.brand-word b{font-size:22px}.brand-word small{font-size:10px}}
