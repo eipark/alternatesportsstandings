@@ -1,3 +1,4 @@
+import { Brand } from "@/components/Brand";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -67,6 +68,7 @@ export default async function Page({ params }: Props) {
       <div className="rink" />
       <header className="band">
         <div className="wrap">
+          <Brand />
           <div className="top">
             <div>
               <h1 className={team ? "withlogo" : undefined}>{team && <Logo team={team} h={56} />}{team ? team.name : system.headline}</h1>

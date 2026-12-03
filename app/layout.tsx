@@ -10,7 +10,8 @@ const site = process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRO
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
-  title: { default: "Alternate Standings", template: "%s · Alternate Standings" },
+  title: { default: "ASS · Alternate Sports Standings", template: "%s · ASS" },
+  applicationName: "ASS",
   description: "Sports standings re-scored under different point systems.",
 };
 export const viewport: Viewport = { themeColor: "#0a0f1d" };
