@@ -16,10 +16,16 @@ export type StoredEvent = {
   m?: string; // share method detail (native, link, fallback…)
   c?: string; // country code
   d: "mobile" | "desktop";
+  a?: string; // user agent, kept so bots that slip through can be found and filtered later
 };
 
-const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|whatsapp|telegram|discord|headless|lighthouse|curl|wget|python|node-fetch|axios/i;
-export const isBot = (ua: string | null) => !ua || BOT.test(ua);
+const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|whatsapp|telegram|discord|headless|lighthouse|pagespeed|inspectiontool|googleother|mediapartners|prerender|phantom|selenium|puppeteer|playwright|scan|monitor|uptime|pingdom|gtmetrix|curl|wget|python|node-fetch|axios|okhttp|go-http|java\//i;
+/** Bots by user agent. Chrome older than 100 (2022) is almost always a scraper with a stale, hard-coded UA. */
+export function isBot(ua: string | null): boolean {
+  if (!ua || BOT.test(ua) || !/^Mozilla\//.test(ua)) return true;
+  const chrome = ua.match(/Chrome\/(\d+)\./);
+  return !!chrome && Number(chrome[1]) < 100;
+}
 
 const clip = (s: unknown, n: number) => (typeof s === "string" && s ? s.slice(0, n) : undefined);
 
@@ -42,6 +48,8 @@ export function toStored(b: Beacon, ctx: { ua: string | null; country?: string; 
   if (u) rec.u = u.toLowerCase();
   const m = clip(b.m, 30);
   if (m) rec.m = m;
+  const a = clip(ctx.ua, 200);
+  if (a) rec.a = a;
   const c = clip(ctx.country, 2);
   if (c) rec.c = c.toUpperCase();
   return rec;
