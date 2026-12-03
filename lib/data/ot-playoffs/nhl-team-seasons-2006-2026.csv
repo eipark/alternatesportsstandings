@@ -1,0 +1,614 @@
+season_end_year,team,team_name,gp,reg_wins,ot_wins,so_wins,ot_so_losses,reg_losses,gf,ga,pts_pct_rank,rw_per_gp_rank,playoff_rounds_won(-1=missed)
+2006,DET,Detroit Red Wings,82,51,3,4,8,16,305,209,1,1,0
+2006,OTT,Ottawa Senators,82,48,2,2,9,21,314,211,2,2,1
+2006,DAL,Dallas Stars,82,38,3,12,6,23,265,218,3,7,0
+2006,CAR,Carolina Hurricanes,82,40,4,8,8,22,294,260,3,5,4
+2006,BUF,Buffalo Sabres,82,41,6,5,6,24,281,239,5,4,2
+2006,NSH,Nashville Predators,82,40,3,6,8,25,259,227,6,5,0
+2006,CGY,Calgary Flames,82,42,2,2,11,25,218,200,7,3,0
+2006,NJD,New Jersey Devils,82,33,4,9,9,27,242,229,8,13,1
+2006,PHI,Philadelphia Flyers,82,34,7,4,11,26,267,259,8,10,0
+2006,NYR,New York Rangers,82,33,4,7,12,26,257,215,10,13,0
+2006,SJS,San Jose Sharks,82,34,9,1,11,27,266,242,11,10,1
+2006,ANA,Anaheim Ducks,82,37,3,3,12,27,254,229,12,8,2
+2006,COL,Colorado Avalanche,82,37,3,3,9,30,283,257,13,8,1
+2006,EDM,Edmonton Oilers,82,28,6,7,13,28,256,251,13,21,3
+2006,MTL,Montréal Canadiens,82,33,7,2,9,31,243,247,15,13,0
+2006,TBL,Tampa Bay Lightning,82,31,6,6,6,33,252,260,16,18,0
+2006,VAN,Vancouver Canucks,82,34,4,4,8,32,256,255,16,10,-1
+2006,TOR,Toronto Maple Leafs,82,31,7,3,8,33,257,270,18,18,-1
+2006,ATL,Atlanta Thrashers,82,31,5,5,8,33,281,275,18,18,-1
+2006,LAK,Los Angeles Kings,82,32,4,6,5,35,249,270,20,16,-1
+2006,FLA,Florida Panthers,82,25,8,4,11,34,240,257,21,23,-1
+2006,MIN,Minnesota Wild,82,32,1,5,8,36,231,215,22,16,-1
+2006,PHX,Phoenix Coyotes,82,28,6,4,5,39,246,271,23,21,-1
+2006,NYI,New York Islanders,82,24,3,9,6,40,230,278,24,24,-1
+2006,CBJ,Columbus Blue Jackets,82,21,6,8,4,43,223,279,25,26,-1
+2006,BOS,Boston Bruins,82,23,4,2,16,37,230,266,25,25,-1
+2006,WSH,Washington Capitals,82,20,2,7,12,41,237,306,27,27,-1
+2006,CHI,Chicago Blackhawks,82,17,7,2,13,43,211,285,28,28,-1
+2006,PIT,Pittsburgh Penguins,82,17,4,1,14,46,244,316,29,28,-1
+2006,STL,St. Louis Blues,82,14,3,4,15,46,197,292,30,30,-1
+2007,BUF,Buffalo Sabres,82,38,5,10,7,22,308,242,1,6,2
+2007,DET,Detroit Red Wings,82,45,3,2,13,19,254,199,1,2,2
+2007,NSH,Nashville Predators,82,42,3,6,8,23,272,212,3,4,0
+2007,ANA,Anaheim Ducks,82,39,5,4,14,20,258,208,3,5,4
+2007,SJS,San Jose Sharks,82,48,1,2,5,26,258,199,5,1,1
+2007,DAL,Dallas Stars,82,35,6,9,7,25,226,197,5,10,0
+2007,NJD,New Jersey Devils,82,36,3,10,9,24,216,201,5,8,1
+2007,VAN,Vancouver Canucks,82,32,12,5,7,26,222,201,8,13,1
+2007,OTT,Ottawa Senators,82,44,2,2,9,25,288,222,8,3,3
+2007,PIT,Pittsburgh Penguins,82,31,6,10,11,24,277,246,8,15,0
+2007,MIN,Minnesota Wild,82,31,7,10,8,26,235,191,11,15,0
+2007,ATL,Atlanta Thrashers,82,29,7,7,11,28,246,245,12,20,0
+2007,CGY,Calgary Flames,82,38,2,3,10,29,258,226,13,6,0
+2007,COL,Colorado Avalanche,82,36,3,5,7,31,272,251,14,8,-1
+2007,NYR,New York Rangers,82,30,3,9,10,30,242,216,15,17,1
+2007,TBL,Tampa Bay Lightning,82,29,5,10,5,33,253,261,16,20,0
+2007,NYI,New York Islanders,82,30,2,8,12,30,248,240,17,17,0
+2007,TOR,Toronto Maple Leafs,82,32,4,4,11,31,258,269,18,13,-1
+2007,MTL,Montréal Canadiens,82,34,2,6,6,34,245,256,19,11,-1
+2007,CAR,Carolina Hurricanes,82,34,6,0,8,34,241,253,20,11,-1
+2007,FLA,Florida Panthers,82,30,3,2,16,31,247,257,21,17,-1
+2007,STL,St. Louis Blues,82,24,4,6,13,35,214,254,22,23,-1
+2007,BOS,Boston Bruins,82,22,4,9,6,41,219,289,23,27,-1
+2007,CBJ,Columbus Blue Jackets,82,24,4,5,7,42,201,249,24,23,-1
+2007,EDM,Edmonton Oilers,82,28,1,3,7,43,195,248,25,22,-1
+2007,CHI,Chicago Blackhawks,82,22,3,6,9,42,201,258,25,27,-1
+2007,WSH,Washington Capitals,82,23,4,1,14,40,235,286,27,26,-1
+2007,LAK,Los Angeles Kings,82,21,2,4,14,41,227,283,28,29,-1
+2007,PHX,Phoenix Coyotes,82,24,2,5,5,46,216,284,29,23,-1
+2007,PHI,Philadelphia Flyers,82,18,3,1,12,48,214,303,30,30,-1
+2008,DET,Detroit Red Wings,82,47,2,5,7,21,257,184,1,1,4
+2008,SJS,San Jose Sharks,82,40,3,6,10,23,222,193,2,2,1
+2008,MTL,Montréal Canadiens,82,37,5,5,10,25,262,222,3,4,1
+2008,PIT,Pittsburgh Penguins,82,39,1,7,8,27,247,216,4,3,3
+2008,ANA,Anaheim Ducks,82,35,4,8,8,27,205,191,4,10,0
+2008,NJD,New Jersey Devils,82,31,7,8,7,29,206,197,6,16,0
+2008,MIN,Minnesota Wild,82,35,6,3,10,28,223,218,7,10,0
+2008,DAL,Dallas Stars,82,37,3,5,7,30,242,207,8,4,2
+2008,NYR,New York Rangers,82,30,4,8,13,27,213,199,8,18,1
+2008,COL,Colorado Avalanche,82,33,4,7,7,31,231,219,10,12,1
+2008,PHI,Philadelphia Flyers,82,36,3,3,11,29,248,233,10,7,2
+2008,WSH,Washington Capitals,82,32,7,4,8,31,242,231,12,14,0
+2008,OTT,Ottawa Senators,82,37,3,3,8,31,261,247,12,4,0
+2008,CGY,Calgary Flames,82,36,3,3,10,30,229,227,12,7,0
+2008,BOS,Boston Bruins,82,32,3,6,12,29,212,222,12,14,0
+2008,CAR,Carolina Hurricanes,82,36,5,2,6,33,252,249,16,7,-1
+2008,NSH,Nashville Predators,82,33,5,3,9,32,230,229,17,12,0
+2008,BUF,Buffalo Sabres,82,30,5,4,12,31,255,242,18,18,-1
+2008,EDM,Edmonton Oilers,82,22,4,15,6,35,235,251,19,29,-1
+2008,CHI,Chicago Blackhawks,82,31,4,5,8,34,239,235,19,16,-1
+2008,VAN,Vancouver Canucks,82,29,4,6,10,33,213,215,19,20,-1
+2008,FLA,Florida Panthers,82,29,4,5,9,35,216,226,22,20,-1
+2008,PHX,Phoenix Coyotes,82,29,4,5,7,37,214,231,23,20,-1
+2008,TOR,Toronto Maple Leafs,82,28,5,3,11,35,231,260,23,25,-1
+2008,CBJ,Columbus Blue Jackets,82,29,2,3,12,36,193,218,25,20,-1
+2008,NYI,New York Islanders,82,25,5,5,9,38,194,243,26,27,-1
+2008,STL,St. Louis Blues,82,29,1,3,13,36,205,237,26,20,-1
+2008,ATL,Atlanta Thrashers,82,19,6,9,8,40,216,272,28,30,-1
+2008,LAK,Los Angeles Kings,82,25,2,5,7,43,231,266,29,27,-1
+2008,TBL,Tampa Bay Lightning,82,27,2,2,9,42,223,267,29,26,-1
+2009,SJS,San Jose Sharks,82,43,4,6,11,18,257,204,1,2,0
+2009,BOS,Boston Bruins,82,46,3,4,10,19,274,196,2,1,1
+2009,DET,Detroit Red Wings,82,42,3,6,10,21,295,244,3,3,3
+2009,WSH,Washington Capitals,82,40,6,4,8,24,272,245,4,4,1
+2009,NJD,New Jersey Devils,82,36,9,6,4,27,244,209,5,7,0
+2009,CHI,Chicago Blackhawks,82,36,6,4,12,24,264,216,6,7,2
+2009,VAN,Vancouver Canucks,82,37,5,3,10,27,246,220,7,6,1
+2009,PIT,Pittsburgh Penguins,82,33,6,6,9,28,264,239,8,12,4
+2009,PHI,Philadelphia Flyers,82,34,6,4,11,27,264,238,8,10,0
+2009,CGY,Calgary Flames,82,40,3,3,6,30,254,248,10,4,0
+2009,CAR,Carolina Hurricanes,82,35,7,3,7,30,239,226,11,9,2
+2009,NYR,New York Rangers,82,30,3,10,9,30,210,218,12,18,0
+2009,MTL,Montréal Canadiens,82,30,4,7,11,30,249,247,13,18,0
+2009,FLA,Florida Panthers,82,34,4,3,11,30,234,231,13,10,-1
+2009,STL,St. Louis Blues,82,31,4,6,10,31,233,233,15,15,0
+2009,CBJ,Columbus Blue Jackets,82,30,5,6,10,31,226,230,15,18,0
+2009,ANA,Anaheim Ducks,82,30,5,7,7,33,245,238,17,18,1
+2009,BUF,Buffalo Sabres,82,31,2,8,9,32,250,234,17,15,-1
+2009,MIN,Minnesota Wild,82,32,3,5,9,33,219,200,19,13,-1
+2009,NSH,Nashville Predators,82,28,6,6,8,34,213,233,20,23,-1
+2009,EDM,Edmonton Oilers,82,31,1,6,9,35,234,248,21,15,-1
+2009,OTT,Ottawa Senators,82,29,3,4,11,35,217,237,22,22,-1
+2009,DAL,Dallas Stars,82,25,5,6,11,35,230,257,22,25,-1
+2009,TOR,Toronto Maple Leafs,82,24,4,6,13,35,250,293,24,26,-1
+2009,PHX,Phoenix Coyotes,82,32,1,3,7,39,208,252,25,13,-1
+2009,LAK,Los Angeles Kings,82,26,3,5,11,37,207,234,25,24,-1
+2009,ATL,Atlanta Thrashers,82,24,4,7,6,41,257,280,27,26,-1
+2009,COL,Colorado Avalanche,82,20,3,9,5,45,199,257,28,28,-1
+2009,TBL,Tampa Bay Lightning,82,19,2,3,18,40,210,279,29,30,-1
+2009,NYI,New York Islanders,82,20,3,3,9,47,201,279,30,28,-1
+2010,WSH,Washington Capitals,82,43,6,5,13,15,318,233,1,1,0
+2010,SJS,San Jose Sharks,82,43,1,7,11,20,264,215,2,1,2
+2010,CHI,Chicago Blackhawks,82,37,6,9,8,22,271,209,3,5,4
+2010,PHX,Phoenix Coyotes,82,31,5,14,7,25,225,202,4,16,0
+2010,VAN,Vancouver Canucks,82,41,4,4,5,28,272,222,5,3,1
+2010,NJD,New Jersey Devils,82,40,2,6,7,27,222,191,5,4,0
+2010,DET,Detroit Red Wings,82,33,5,6,14,24,229,216,7,12,1
+2010,PIT,Pittsburgh Penguins,82,33,6,8,7,28,257,237,8,12,1
+2010,LAK,Los Angeles Kings,82,32,4,10,9,27,241,219,8,15,0
+2010,NSH,Nashville Predators,82,33,6,8,6,29,225,225,10,12,0
+2010,BUF,Buffalo Sabres,82,35,6,4,10,27,235,207,10,6,0
+2010,COL,Colorado Avalanche,82,34,2,7,9,30,244,233,12,9,0
+2010,OTT,Ottawa Senators,82,34,5,5,6,32,225,238,13,9,0
+2010,BOS,Boston Bruins,82,25,4,10,13,30,206,200,14,24,1
+2010,STL,St. Louis Blues,82,30,3,7,10,32,225,223,15,18,-1
+2010,CGY,Calgary Flames,82,35,2,3,10,32,204,210,15,6,-1
+2010,ANA,Anaheim Ducks,82,31,3,5,11,32,238,251,17,16,-1
+2010,PHI,Philadelphia Flyers,82,35,2,4,6,35,236,225,18,6,3
+2010,MTL,Montréal Canadiens,82,24,8,7,10,33,217,223,18,26,2
+2010,DAL,Dallas Stars,82,28,2,7,14,31,237,254,18,20,-1
+2010,NYR,New York Rangers,82,34,1,3,11,33,222,218,21,9,-1
+2010,MIN,Minnesota Wild,82,28,5,5,8,36,219,246,22,20,-1
+2010,ATL,Atlanta Thrashers,82,29,2,4,13,34,234,256,23,19,-1
+2010,CAR,Carolina Hurricanes,82,26,5,4,10,37,230,256,24,23,-1
+2010,TBL,Tampa Bay Lightning,82,25,5,4,12,36,217,260,24,24,-1
+2010,NYI,New York Islanders,82,20,6,8,11,37,222,264,26,29,-1
+2010,CBJ,Columbus Blue Jackets,82,27,3,2,15,35,216,259,26,22,-1
+2010,FLA,Florida Panthers,82,24,2,6,13,37,208,244,28,26,-1
+2010,TOR,Toronto Maple Leafs,82,21,5,4,14,38,214,267,29,28,-1
+2010,EDM,Edmonton Oilers,82,18,1,8,8,47,214,284,30,30,-1
+2011,VAN,Vancouver Canucks,82,46,4,4,9,19,262,185,1,1,3
+2011,WSH,Washington Capitals,82,34,9,5,11,23,224,197,2,9,1
+2011,PHI,Philadelphia Flyers,82,41,3,3,12,23,259,223,3,3,1
+2011,PIT,Pittsburgh Penguins,82,34,5,10,8,25,238,199,3,9,0
+2011,SJS,San Jose Sharks,82,38,5,5,9,25,248,213,5,4,2
+2011,DET,Detroit Red Wings,82,34,9,4,10,25,261,241,6,9,1
+2011,BOS,Boston Bruins,82,43,1,2,11,25,246,195,7,2,4
+2011,TBL,Tampa Bay Lightning,82,32,8,6,11,25,247,240,7,14,2
+2011,ANA,Anaheim Ducks,82,34,9,4,5,30,239,235,9,9,0
+2011,NSH,Nashville Predators,82,36,2,6,11,27,219,194,9,5,1
+2011,PHX,Phoenix Coyotes,82,36,2,5,13,26,231,226,9,5,0
+2011,LAK,Los Angeles Kings,82,35,1,10,6,30,219,198,12,8,0
+2011,CHI,Chicago Blackhawks,82,34,4,6,9,29,258,225,13,9,0
+2011,MTL,Montréal Canadiens,82,36,5,3,8,30,216,209,14,5,0
+2011,BUF,Buffalo Sabres,82,28,10,5,10,29,245,229,14,22,0
+2011,DAL,Dallas Stars,82,32,5,5,11,29,227,233,16,14,-1
+2011,CGY,Calgary Flames,82,30,2,9,12,29,250,237,17,19,-1
+2011,NYR,New York Rangers,82,32,3,9,5,33,233,198,18,14,0
+2011,CAR,Carolina Hurricanes,82,29,6,5,11,31,236,239,19,21,-1
+2011,STL,St. Louis Blues,82,31,3,4,11,33,240,234,20,17,-1
+2011,MIN,Minnesota Wild,82,31,5,3,8,35,206,233,21,17,-1
+2011,TOR,Toronto Maple Leafs,82,30,2,5,11,34,218,251,22,19,-1
+2011,NJD,New Jersey Devils,82,28,7,3,5,39,174,209,23,22,-1
+2011,CBJ,Columbus Blue Jackets,82,24,5,5,13,35,215,258,23,25,-1
+2011,ATL,Atlanta Thrashers,82,19,10,5,12,36,223,269,25,28,-1
+2011,OTT,Ottawa Senators,82,28,2,2,10,40,192,250,26,22,-1
+2011,NYI,New York Islanders,82,19,7,4,13,39,229,264,27,28,-1
+2011,FLA,Florida Panthers,82,20,6,4,12,40,195,229,28,27,-1
+2011,COL,Colorado Avalanche,82,18,6,6,8,44,227,288,29,30,-1
+2011,EDM,Edmonton Oilers,82,21,2,2,12,45,193,269,30,26,-1
+2012,VAN,Vancouver Canucks,82,36,7,8,9,22,249,198,1,7,0
+2012,NYR,New York Rangers,82,39,8,4,7,24,226,187,2,4,2
+2012,STL,St. Louis Blues,82,42,3,4,11,22,210,165,2,1,1
+2012,PIT,Pittsburgh Penguins,82,40,2,9,6,25,282,221,4,2,0
+2012,NSH,Nashville Predators,82,40,3,5,8,26,237,210,5,2,1
+2012,PHI,Philadelphia Flyers,82,37,6,4,9,26,264,232,6,6,1
+2012,BOS,Boston Bruins,82,38,2,9,4,29,269,202,7,5,0
+2012,DET,Detroit Red Wings,82,36,3,9,6,28,248,203,7,7,0
+2012,NJD,New Jersey Devils,82,32,4,12,6,28,228,209,7,11,3
+2012,CHI,Chicago Blackhawks,82,34,4,7,11,26,248,238,10,9,0
+2012,PHX,Phoenix Coyotes,82,33,3,6,13,27,216,204,11,10,2
+2012,SJS,San Jose Sharks,82,31,3,9,10,29,228,210,12,13,0
+2012,LAK,Los Angeles Kings,82,31,3,6,15,27,194,179,13,13,4
+2012,FLA,Florida Panthers,82,31,1,6,18,26,203,227,14,13,0
+2012,WSH,Washington Capitals,82,31,7,4,8,32,222,230,15,13,1
+2012,OTT,Ottawa Senators,82,30,5,6,10,31,249,240,15,18,0
+2012,CGY,Calgary Flames,82,32,2,3,16,29,202,226,17,11,-1
+2012,DAL,Dallas Stars,82,31,4,7,5,35,211,222,18,13,-1
+2012,BUF,Buffalo Sabres,82,27,5,7,11,32,218,230,18,21,-1
+2012,COL,Colorado Avalanche,82,25,7,9,6,35,208,220,20,24,-1
+2012,TBL,Tampa Bay Lightning,82,25,10,3,8,36,235,281,21,24,-1
+2012,WPG,Winnipeg Jets,82,27,6,4,10,35,225,246,21,21,-1
+2012,CAR,Carolina Hurricanes,82,29,3,1,16,33,213,243,23,19,-1
+2012,MIN,Minnesota Wild,82,22,2,11,11,36,177,226,24,30,-1
+2012,ANA,Anaheim Ducks,82,29,2,3,12,36,204,231,25,19,-1
+2012,TOR,Toronto Maple Leafs,82,26,5,4,10,37,231,264,25,23,-1
+2012,NYI,New York Islanders,82,24,3,7,11,37,203,255,27,27,-1
+2012,MTL,Montréal Canadiens,82,24,2,5,16,35,212,226,28,27,-1
+2012,EDM,Edmonton Oilers,82,25,2,5,10,40,212,239,29,24,-1
+2012,CBJ,Columbus Blue Jackets,82,23,2,4,7,46,202,262,30,29,-1
+2013,CHI,Chicago Blackhawks,48,25,5,6,5,7,155,102,1,2,4
+2013,PIT,Pittsburgh Penguins,48,31,2,3,0,12,165,119,2,1,2
+2013,ANA,Anaheim Ducks,48,23,1,6,6,12,140,118,3,6,0
+2013,MTL,Montréal Canadiens,48,24,2,3,5,14,149,126,4,3,0
+2013,BOS,Boston Bruins,48,23,1,4,6,14,131,109,5,6,3
+2013,STL,St. Louis Blues,48,20,4,5,2,17,129,115,6,8,0
+2013,LAK,Los Angeles Kings,48,24,1,2,5,16,133,118,7,3,2
+2013,VAN,Vancouver Canucks,48,20,1,5,7,15,127,121,7,8,0
+2013,TOR,Toronto Maple Leafs,48,24,2,0,5,17,145,133,9,3,0
+2013,WSH,Washington Capitals,48,20,4,3,3,18,149,130,9,8,0
+2013,SJS,San Jose Sharks,48,17,0,8,7,16,124,116,9,19,1
+2013,NYR,New York Rangers,48,18,4,4,4,18,130,112,12,15,1
+2013,DET,Detroit Red Wings,48,20,2,2,8,16,124,115,12,8,1
+2013,OTT,Ottawa Senators,48,19,2,4,6,17,116,104,12,13,1
+2013,MIN,Minnesota Wild,48,19,3,4,3,19,122,127,15,13,0
+2013,NYI,New York Islanders,48,18,2,4,7,17,139,139,15,15,0
+2013,CBJ,Columbus Blue Jackets,48,14,5,5,7,17,120,119,15,26,-1
+2013,WPG,Winnipeg Jets,48,18,4,2,3,21,128,144,18,15,-1
+2013,PHX,Phoenix Coyotes,48,16,1,4,9,18,125,131,18,22,-1
+2013,PHI,Philadelphia Flyers,48,20,2,1,3,22,133,141,20,8,-1
+2013,DAL,Dallas Stars,48,18,2,2,4,22,130,142,21,15,-1
+2013,NJD,New Jersey Devils,48,16,1,2,10,19,112,129,21,22,-1
+2013,BUF,Buffalo Sabres,48,13,1,7,6,21,125,143,21,27,-1
+2013,EDM,Edmonton Oilers,48,15,2,2,7,22,125,134,24,25,-1
+2013,CGY,Calgary Flames,48,17,2,0,4,25,128,160,25,19,-1
+2013,CAR,Carolina Hurricanes,48,17,1,1,4,25,128,160,25,19,-1
+2013,NSH,Nashville Predators,48,11,3,2,9,23,111,139,27,28,-1
+2013,TBL,Tampa Bay Lightning,48,16,1,1,4,26,148,150,28,22,-1
+2013,COL,Colorado Avalanche,48,11,3,2,7,25,116,152,29,28,-1
+2013,FLA,Florida Panthers,48,11,1,3,6,27,112,171,30,28,-1
+2014,BOS,Boston Bruins,82,47,4,3,9,19,261,177,1,1,1
+2014,ANA,Anaheim Ducks,82,44,7,3,8,20,266,209,2,2,1
+2014,COL,Colorado Avalanche,82,37,10,5,8,22,250,220,3,7,0
+2014,STL,St. Louis Blues,82,40,3,9,7,23,248,191,4,3,0
+2014,SJS,San Jose Sharks,82,37,4,10,9,22,249,200,4,7,0
+2014,PIT,Pittsburgh Penguins,82,40,4,7,7,24,249,207,6,3,1
+2014,CHI,Chicago Blackhawks,82,39,1,6,15,21,267,220,7,5,2
+2014,TBL,Tampa Bay Lightning,82,32,6,8,9,27,240,215,8,15,0
+2014,MTL,Montréal Canadiens,82,33,7,6,8,28,215,204,9,13,2
+2014,LAK,Los Angeles Kings,82,34,4,8,8,28,206,174,9,11,4
+2014,MIN,Minnesota Wild,82,32,3,8,12,27,207,206,11,15,1
+2014,NYR,New York Rangers,82,39,2,4,6,31,218,193,12,5,3
+2014,PHI,Philadelphia Flyers,82,35,4,3,10,30,236,235,13,9,0
+2014,CBJ,Columbus Blue Jackets,82,35,3,5,7,32,231,216,14,9,0
+2014,DET,Detroit Red Wings,82,30,4,5,15,28,222,230,14,17,0
+2014,DAL,Dallas Stars,82,34,2,4,11,31,235,228,16,11,0
+2014,WSH,Washington Capitals,82,24,4,10,14,30,235,240,17,23,-1
+2014,PHX,Phoenix Coyotes,82,28,3,6,15,30,216,231,18,19,-1
+2014,NSH,Nashville Predators,82,33,3,2,12,32,216,242,19,13,-1
+2014,NJD,New Jersey Devils,82,26,9,0,18,29,197,208,19,21,-1
+2014,OTT,Ottawa Senators,82,27,3,7,14,31,236,265,19,20,-1
+2014,WPG,Winnipeg Jets,82,24,5,8,10,35,227,237,22,23,-1
+2014,TOR,Toronto Maple Leafs,82,24,5,9,8,36,231,256,22,23,-1
+2014,CAR,Carolina Hurricanes,82,30,4,2,11,35,207,230,24,17,-1
+2014,VAN,Vancouver Canucks,82,25,6,5,11,35,196,223,24,22,-1
+2014,NYI,New York Islanders,82,21,4,9,11,37,225,267,26,26,-1
+2014,CGY,Calgary Flames,82,21,7,7,7,40,209,241,27,26,-1
+2014,EDM,Edmonton Oilers,82,20,5,4,9,44,203,270,28,29,-1
+2014,FLA,Florida Panthers,82,21,0,8,8,45,196,268,29,26,-1
+2014,BUF,Buffalo Sabres,82,11,3,7,10,51,157,248,30,30,-1
+2015,NYR,New York Rangers,82,43,6,4,7,22,252,192,1,1,2
+2015,MTL,Montréal Canadiens,82,37,6,7,10,22,221,189,2,4,1
+2015,ANA,Anaheim Ducks,82,35,8,8,7,24,236,226,3,9,2
+2015,STL,St. Louis Blues,82,37,5,9,7,24,248,201,3,4,0
+2015,TBL,Tampa Bay Lightning,82,43,4,3,8,24,262,211,5,1,3
+2015,NSH,Nashville Predators,82,33,8,6,10,25,232,208,6,13,0
+2015,CHI,Chicago Blackhawks,82,36,3,9,6,28,229,189,7,7,4
+2015,VAN,Vancouver Canucks,82,36,6,6,5,29,242,222,8,7,0
+2015,WSH,Washington Capitals,82,35,5,5,11,26,242,203,8,9,1
+2015,NYI,New York Islanders,82,34,6,7,7,28,252,230,8,11,0
+2015,MIN,Minnesota Wild,82,38,4,4,8,28,231,201,11,3,1
+2015,DET,Detroit Red Wings,82,32,7,4,14,25,235,221,11,16,0
+2015,OTT,Ottawa Senators,82,30,7,6,13,26,238,215,13,19,0
+2015,WPG,Winnipeg Jets,82,32,4,7,13,26,230,210,13,16,0
+2015,PIT,Pittsburgh Penguins,82,33,6,4,12,27,221,210,15,13,0
+2015,CGY,Calgary Flames,82,32,9,4,7,30,241,216,16,16,1
+2015,BOS,Boston Bruins,82,28,9,4,14,27,213,211,17,21,-1
+2015,LAK,Los Angeles Kings,82,37,1,2,15,27,220,205,18,4,-1
+2015,DAL,Dallas Stars,82,33,4,4,10,31,261,260,19,13,-1
+2015,FLA,Florida Panthers,82,29,1,8,15,29,206,223,20,20,-1
+2015,COL,Colorado Avalanche,82,27,2,10,12,31,219,227,21,23,-1
+2015,SJS,San Jose Sharks,82,34,2,4,9,33,228,232,22,11,-1
+2015,CBJ,Columbus Blue Jackets,82,28,5,9,5,35,236,250,22,21,-1
+2015,PHI,Philadelphia Flyers,82,25,5,3,18,31,215,234,24,25,-1
+2015,NJD,New Jersey Devils,82,26,1,5,14,36,181,216,25,24,-1
+2015,CAR,Carolina Hurricanes,82,24,1,5,11,41,188,226,26,26,-1
+2015,TOR,Toronto Maple Leafs,82,22,3,5,8,44,211,262,27,27,-1
+2015,EDM,Edmonton Oilers,82,17,2,5,14,44,198,283,28,28,-1
+2015,ARI,Arizona Coyotes,82,14,5,5,8,50,170,272,29,29,-1
+2015,BUF,Buffalo Sabres,82,14,1,8,8,51,161,274,30,29,-1
+2016,WSH,Washington Capitals,82,45,7,4,8,18,252,193,1,1,1
+2016,DAL,Dallas Stars,82,42,6,2,9,23,267,230,2,2,1
+2016,STL,St. Louis Blues,82,36,8,5,9,24,224,201,3,8,2
+2016,PIT,Pittsburgh Penguins,82,38,6,4,8,26,245,203,4,6,4
+2016,CHI,Chicago Blackhawks,82,36,10,1,9,26,235,209,5,8,0
+2016,ANA,Anaheim Ducks,82,39,4,3,11,25,218,192,5,3,0
+2016,FLA,Florida Panthers,82,39,1,7,9,26,239,203,5,3,0
+2016,LAK,Los Angeles Kings,82,34,12,2,6,28,225,195,8,12,0
+2016,NYR,New York Rangers,82,39,4,3,9,27,236,217,9,3,0
+2016,NYI,New York Islanders,82,34,6,5,10,27,232,216,10,12,1
+2016,SJS,San Jose Sharks,82,37,5,4,6,30,241,210,11,7,3
+2016,TBL,Tampa Bay Lightning,82,36,7,3,5,31,227,201,12,8,2
+2016,PHI,Philadelphia Flyers,82,28,10,3,14,27,214,218,13,22,0
+2016,NSH,Nashville Predators,82,35,2,4,14,27,228,215,13,11,1
+2016,DET,Detroit Red Wings,82,30,9,2,11,30,211,224,15,17,0
+2016,BOS,Boston Bruins,82,33,5,4,9,31,240,230,15,15,-1
+2016,MIN,Minnesota Wild,82,34,1,3,11,33,216,206,17,12,0
+2016,CAR,Carolina Hurricanes,82,25,8,2,16,31,198,226,18,26,-1
+2016,OTT,Ottawa Senators,82,26,6,6,9,35,236,247,19,24,-1
+2016,NJD,New Jersey Devils,82,27,9,2,8,36,184,208,20,23,-1
+2016,COL,Colorado Avalanche,82,33,2,4,4,39,216,240,21,15,-1
+2016,MTL,Montréal Canadiens,82,30,3,5,6,38,221,236,21,17,-1
+2016,BUF,Buffalo Sabres,82,29,4,2,11,36,201,222,23,19,-1
+2016,ARI,Arizona Coyotes,82,29,5,1,8,39,209,245,24,19,-1
+2016,WPG,Winnipeg Jets,82,29,3,3,8,39,215,239,24,19,-1
+2016,CGY,Calgary Flames,82,24,9,2,7,40,231,260,26,27,-1
+2016,CBJ,Columbus Blue Jackets,82,26,2,6,8,40,219,252,27,24,-1
+2016,VAN,Vancouver Canucks,82,22,4,5,13,38,191,243,28,28,-1
+2016,EDM,Edmonton Oilers,82,20,7,4,8,43,203,245,29,29,-1
+2016,TOR,Toronto Maple Leafs,82,20,3,6,11,42,198,246,30,29,-1
+2017,WSH,Washington Capitals,82,45,8,2,8,19,263,182,1,1,1
+2017,PIT,Pittsburgh Penguins,82,40,6,4,11,21,282,234,2,3,4
+2017,CHI,Chicago Blackhawks,82,37,9,4,9,23,244,213,3,10,0
+2017,CBJ,Columbus Blue Jackets,82,39,9,2,8,24,249,195,4,6,0
+2017,MIN,Minnesota Wild,82,42,4,3,8,25,266,208,5,2,0
+2017,ANA,Anaheim Ducks,82,40,3,3,13,23,223,200,6,3,2
+2017,MTL,Montréal Canadiens,82,33,11,3,9,26,226,200,7,14,0
+2017,EDM,Edmonton Oilers,82,37,6,4,9,26,247,212,7,10,1
+2017,NYR,New York Rangers,82,40,5,3,6,28,256,220,9,3,1
+2017,STL,St. Louis Blues,82,38,6,2,7,29,235,218,10,7,1
+2017,SJS,San Jose Sharks,82,38,6,2,7,29,221,201,10,7,0
+2017,OTT,Ottawa Senators,82,34,4,6,10,28,212,214,12,13,2
+2017,BOS,Boston Bruins,82,38,4,2,7,31,234,212,13,7,0
+2017,TOR,Toronto Maple Leafs,82,33,6,1,15,27,251,242,13,14,0
+2017,CGY,Calgary Flames,82,32,9,4,4,33,226,221,15,18,0
+2017,NSH,Nashville Predators,82,35,4,2,12,29,240,224,15,12,3
+2017,NYI,New York Islanders,82,33,6,2,12,29,241,242,15,14,-1
+2017,TBL,Tampa Bay Lightning,82,32,6,4,10,30,234,227,15,18,-1
+2017,PHI,Philadelphia Flyers,82,25,7,7,10,33,219,236,19,22,-1
+2017,WPG,Winnipeg Jets,82,33,4,3,7,35,249,256,20,14,-1
+2017,CAR,Carolina Hurricanes,82,28,5,3,15,31,215,236,20,20,-1
+2017,LAK,Los Angeles Kings,82,25,12,2,8,35,201,205,22,22,-1
+2017,FLA,Florida Panthers,82,23,7,5,11,36,210,237,23,25,-1
+2017,DAL,Dallas Stars,82,28,5,1,11,37,223,262,24,20,-1
+2017,DET,Detroit Red Wings,82,17,7,9,13,36,207,244,24,29,-1
+2017,BUF,Buffalo Sabres,82,25,6,2,12,37,201,237,26,22,-1
+2017,NJD,New Jersey Devils,82,18,7,3,14,40,183,244,27,28,-1
+2017,ARI,Arizona Coyotes,82,20,4,6,10,42,197,260,27,26,-1
+2017,VAN,Vancouver Canucks,82,19,7,4,9,43,182,243,29,27,-1
+2017,COL,Colorado Avalanche,82,14,7,1,4,56,166,278,30,30,-1
+2018,NSH,Nashville Predators,82,42,5,6,11,18,267,211,1,2,1
+2018,WPG,Winnipeg Jets,82,43,5,4,10,20,277,218,2,1,2
+2018,TBL,Tampa Bay Lightning,82,42,6,6,5,23,296,236,3,2,2
+2018,BOS,Boston Bruins,82,41,6,3,12,20,270,214,4,4,1
+2018,VGK,Vegas Golden Knights,82,39,8,4,7,24,272,228,5,5,3
+2018,WSH,Washington Capitals,82,38,8,3,7,26,259,239,6,6,4
+2018,TOR,Toronto Maple Leafs,82,37,5,7,7,26,277,232,6,9,0
+2018,MIN,Minnesota Wild,82,38,4,3,11,26,253,232,8,6,0
+2018,ANA,Anaheim Ducks,82,35,5,4,13,25,235,216,8,10,0
+2018,PIT,Pittsburgh Penguins,82,33,12,2,6,29,272,250,10,14,1
+2018,SJS,San Jose Sharks,82,35,5,5,10,27,252,229,10,10,1
+2018,LAK,Los Angeles Kings,82,34,9,2,8,29,239,203,12,13,0
+2018,PHI,Philadelphia Flyers,82,31,9,2,14,26,251,243,12,18,0
+2018,CBJ,Columbus Blue Jackets,82,30,9,6,7,30,242,230,14,19,0
+2018,NJD,New Jersey Devils,82,33,6,5,9,29,248,244,14,14,0
+2018,FLA,Florida Panthers,82,38,3,3,8,30,248,246,16,6,-1
+2018,COL,Colorado Avalanche,82,35,6,2,9,30,257,237,17,10,0
+2018,STL,St. Louis Blues,82,33,8,3,6,32,226,222,18,14,-1
+2018,DAL,Dallas Stars,82,33,5,4,8,32,235,225,19,14,-1
+2018,CGY,Calgary Flames,82,28,7,2,10,35,218,248,20,21,-1
+2018,CAR,Carolina Hurricanes,82,30,3,3,11,35,228,256,21,19,-1
+2018,NYI,New York Islanders,82,25,7,3,10,37,264,296,22,23,-1
+2018,EDM,Edmonton Oilers,82,24,7,5,6,40,234,263,23,25,-1
+2018,NYR,New York Rangers,82,24,7,3,9,39,231,268,24,25,-1
+2018,CHI,Chicago Blackhawks,82,26,6,1,10,39,229,256,25,22,-1
+2018,VAN,Vancouver Canucks,82,25,6,0,11,40,218,264,26,23,-1
+2018,DET,Detroit Red Wings,82,22,3,5,13,39,217,255,26,28,-1
+2018,MTL,Montréal Canadiens,82,24,3,2,13,40,209,264,28,25,-1
+2018,ARI,Arizona Coyotes,82,20,7,2,12,41,208,256,29,29,-1
+2018,OTT,Ottawa Senators,82,18,8,2,11,43,221,291,30,31,-1
+2018,BUF,Buffalo Sabres,82,19,5,1,12,45,199,280,31,30,-1
+2019,TBL,Tampa Bay Lightning,82,49,7,6,4,16,325,222,1,1,0
+2019,CGY,Calgary Flames,82,45,5,0,7,25,289,227,2,2,0
+2019,BOS,Boston Bruins,82,38,9,2,9,24,259,215,2,6,3
+2019,WSH,Washington Capitals,82,39,5,4,8,26,278,249,4,4,0
+2019,NYI,New York Islanders,82,37,6,5,7,27,228,196,5,10,1
+2019,SJS,San Jose Sharks,82,38,8,0,9,27,289,261,6,6,2
+2019,TOR,Toronto Maple Leafs,82,40,6,0,8,28,286,251,7,3,0
+2019,NSH,Nashville Predators,82,38,5,4,6,29,240,214,7,6,0
+2019,PIT,Pittsburgh Penguins,82,37,5,2,12,26,273,241,7,10,0
+2019,WPG,Winnipeg Jets,82,38,7,2,5,30,272,244,10,6,0
+2019,CAR,Carolina Hurricanes,82,39,5,2,7,29,245,223,10,4,2
+2019,STL,St. Louis Blues,82,36,6,3,9,28,247,223,10,14,4
+2019,CBJ,Columbus Blue Jackets,82,37,8,2,4,31,258,232,13,10,1
+2019,MTL,Montréal Canadiens,82,37,4,3,8,30,249,236,14,10,-1
+2019,DAL,Dallas Stars,82,36,6,1,7,32,210,202,15,14,1
+2019,VGK,Vegas Golden Knights,82,36,4,3,7,32,249,230,15,14,0
+2019,COL,Colorado Avalanche,82,33,3,2,14,30,260,246,17,17,1
+2019,ARI,Arizona Coyotes,82,30,5,4,8,35,213,223,18,19,-1
+2019,FLA,Florida Panthers,82,26,7,3,14,32,267,280,18,22,-1
+2019,CHI,Chicago Blackhawks,82,24,9,3,12,34,270,292,20,23,-1
+2019,MIN,Minnesota Wild,82,33,3,1,9,36,211,237,21,17,-1
+2019,PHI,Philadelphia Flyers,82,28,6,3,8,37,244,281,22,20,-1
+2019,VAN,Vancouver Canucks,82,22,7,6,11,36,225,254,23,28,-1
+2019,ANA,Anaheim Ducks,82,27,5,3,10,37,199,251,24,21,-1
+2019,EDM,Edmonton Oilers,82,24,8,3,9,38,232,274,25,23,-1
+2019,NYR,New York Rangers,82,23,3,6,14,36,227,272,26,26,-1
+2019,BUF,Buffalo Sabres,82,21,7,5,10,39,226,271,27,30,-1
+2019,DET,Detroit Red Wings,82,20,9,3,10,40,227,277,28,31,-1
+2019,NJD,New Jersey Devils,82,24,4,3,10,41,222,275,29,23,-1
+2019,LAK,Los Angeles Kings,82,22,6,3,9,42,202,263,30,28,-1
+2019,OTT,Ottawa Senators,82,23,6,0,6,47,242,302,31,26,-1
+2021,COL,Colorado Avalanche,56,35,4,0,4,13,197,133,1,1,1
+2021,VGK,Vegas Golden Knights,56,30,9,1,2,14,191,124,1,3,2
+2021,CAR,Carolina Hurricanes,56,27,5,4,8,12,179,136,3,8,1
+2021,FLA,Florida Panthers,56,26,10,1,5,14,189,153,4,10,0
+2021,PIT,Pittsburgh Penguins,56,29,5,3,3,16,196,156,5,4,0
+2021,TOR,Toronto Maple Leafs,56,29,5,1,7,14,187,148,5,4,0
+2021,WSH,Washington Capitals,56,29,4,3,5,15,191,163,5,4,0
+2021,TBL,Tampa Bay Lightning,56,29,6,1,3,17,181,147,8,4,4
+2021,MIN,Minnesota Wild,56,27,7,1,5,16,181,160,8,8,0
+2021,BOS,Boston Bruins,56,25,4,4,7,16,168,136,10,11,1
+2021,EDM,Edmonton Oilers,56,31,4,0,2,19,183,154,11,2,0
+2021,NYI,New York Islanders,56,24,4,4,7,17,156,128,12,12,2
+2021,NSH,Nashville Predators,56,21,5,5,2,23,156,154,13,16,0
+2021,WPG,Winnipeg Jets,56,24,6,0,3,23,170,154,14,12,1
+2021,STL,St. Louis Blues,56,19,6,2,9,20,169,170,14,18,0
+2021,NYR,New York Rangers,56,24,2,1,6,23,177,157,16,12,-1
+2021,DAL,Dallas Stars,56,17,4,2,14,19,158,154,16,22,-1
+2021,MTL,Montréal Canadiens,56,20,3,1,11,21,159,168,18,17,3
+2021,PHI,Philadelphia Flyers,56,17,5,3,8,23,163,201,19,22,-1
+2021,CGY,Calgary Flames,56,22,3,1,3,27,156,161,20,15,-1
+2021,CHI,Chicago Blackhawks,56,15,7,2,7,25,161,186,20,26,-1
+2021,ARI,Arizona Coyotes,56,19,2,3,6,26,153,176,22,18,-1
+2021,OTT,Ottawa Senators,56,18,3,2,5,28,157,190,23,21,-1
+2021,VAN,Vancouver Canucks,56,17,3,3,4,29,151,188,24,22,-1
+2021,LAK,Los Angeles Kings,56,19,1,1,7,28,143,170,25,18,-1
+2021,SJS,San Jose Sharks,56,15,1,5,7,28,151,199,25,26,-1
+2021,DET,Detroit Red Wings,56,16,1,2,10,27,127,171,27,25,-1
+2021,CBJ,Columbus Blue Jackets,56,12,3,3,12,26,137,187,27,29,-1
+2021,NJD,New Jersey Devils,56,15,4,0,7,30,145,194,29,26,-1
+2021,ANA,Anaheim Ducks,56,11,4,2,9,30,126,179,30,30,-1
+2021,BUF,Buffalo Sabres,56,11,0,4,7,34,138,199,31,30,-1
+2022,FLA,Florida Panthers,82,42,13,3,6,18,340,246,1,7,1
+2022,COL,Colorado Avalanche,82,46,6,4,7,19,312,234,2,2,4
+2022,CAR,Carolina Hurricanes,82,47,6,1,8,20,278,202,3,1,1
+2022,TOR,Toronto Maple Leafs,82,45,6,3,7,21,315,253,4,3,0
+2022,MIN,Minnesota Wild,82,37,11,5,7,22,310,253,5,11,0
+2022,CGY,Calgary Flames,82,44,4,2,11,21,293,208,6,4,1
+2022,NYR,New York Rangers,82,44,4,4,6,24,254,207,7,4,2
+2022,TBL,Tampa Bay Lightning,82,39,10,2,8,23,287,233,7,9,3
+2022,STL,St. Louis Blues,82,43,4,2,11,22,311,242,9,6,1
+2022,BOS,Boston Bruins,82,40,9,2,5,26,255,220,10,8,0
+2022,EDM,Edmonton Oilers,82,38,6,5,6,27,290,252,11,10,2
+2022,PIT,Pittsburgh Penguins,82,37,6,3,11,25,272,229,12,11,0
+2022,WSH,Washington Capitals,82,35,4,5,12,26,275,245,13,13,0
+2022,LAK,Los Angeles Kings,82,35,5,4,11,27,239,236,14,13,0
+2022,DAL,Dallas Stars,82,31,10,5,6,30,238,246,15,20,0
+2022,NSH,Nashville Predators,82,35,6,4,7,30,266,252,16,13,0
+2022,VGK,Vegas Golden Knights,82,34,5,4,8,31,266,248,17,16,-1
+2022,VAN,Vancouver Canucks,82,32,5,3,12,30,249,236,18,18,-1
+2022,WPG,Winnipeg Jets,82,32,5,2,11,32,252,257,19,18,-1
+2022,NYI,New York Islanders,82,34,1,2,10,35,231,237,20,16,-1
+2022,CBJ,Columbus Blue Jackets,82,26,7,4,7,38,262,300,21,21,-1
+2022,SJS,San Jose Sharks,82,22,7,3,13,37,214,264,22,25,-1
+2022,ANA,Anaheim Ducks,82,22,5,4,14,37,232,271,23,25,-1
+2022,BUF,Buffalo Sabres,82,25,4,3,11,39,232,290,24,23,-1
+2022,DET,Detroit Red Wings,82,21,8,3,10,40,230,312,25,27,-1
+2022,OTT,Ottawa Senators,82,26,4,3,7,42,227,266,26,21,-1
+2022,CHI,Chicago Blackhawks,82,16,6,6,12,42,219,291,27,31,-1
+2022,NJD,New Jersey Devils,82,19,5,3,9,46,248,307,28,29,-1
+2022,PHI,Philadelphia Flyers,82,20,4,1,11,46,211,298,29,28,-1
+2022,SEA,Seattle Kraken,82,23,1,3,6,49,216,285,30,24,-1
+2022,ARI,Arizona Coyotes,82,18,6,1,7,50,207,313,31,30,-1
+2022,MTL,Montréal Canadiens,82,16,3,3,11,49,221,319,32,31,-1
+2023,BOS,Boston Bruins,82,54,7,4,5,12,305,177,1,1,0
+2023,CAR,Carolina Hurricanes,82,39,9,4,9,21,266,213,2,4,2
+2023,NJD,New Jersey Devils,82,39,11,2,8,22,291,226,3,4,1
+2023,TOR,Toronto Maple Leafs,82,42,7,1,11,21,279,222,4,3,1
+2023,VGK,Vegas Golden Knights,82,38,8,5,9,22,272,229,4,7,4
+2023,EDM,Edmonton Oilers,82,45,5,0,9,23,325,260,6,2,1
+2023,COL,Colorado Avalanche,82,36,9,6,7,24,280,226,6,12,0
+2023,DAL,Dallas Stars,82,39,4,4,14,21,285,218,8,4,2
+2023,NYR,New York Rangers,82,37,6,4,13,22,277,219,9,9,0
+2023,LAK,Los Angeles Kings,82,37,4,6,10,25,280,257,10,9,0
+2023,MIN,Minnesota Wild,82,34,5,7,11,25,246,225,11,16,0
+2023,SEA,Seattle Kraken,82,37,9,0,8,28,289,256,12,9,1
+2023,TBL,Tampa Bay Lightning,82,38,5,3,6,30,283,254,13,7,0
+2023,WPG,Winnipeg Jets,82,36,9,1,3,33,247,225,14,12,0
+2023,NYI,New York Islanders,82,36,5,1,9,31,243,222,15,12,0
+2023,CGY,Calgary Flames,82,31,5,2,17,27,260,252,15,17,-1
+2023,FLA,Florida Panthers,82,36,4,2,8,32,290,273,17,12,3
+2023,NSH,Nashville Predators,82,29,7,6,8,32,229,238,17,21,-1
+2023,PIT,Pittsburgh Penguins,82,31,8,1,11,31,262,264,19,17,-1
+2023,BUF,Buffalo Sabres,82,30,9,3,7,33,296,300,19,20,-1
+2023,OTT,Ottawa Senators,82,31,6,2,8,35,261,271,21,17,-1
+2023,VAN,Vancouver Canucks,82,24,8,6,7,37,276,298,22,26,-1
+2023,STL,St. Louis Blues,82,27,7,3,7,38,263,301,23,23,-1
+2023,DET,Detroit Red Wings,82,28,4,3,10,37,240,279,24,22,-1
+2023,WSH,Washington Capitals,82,27,6,2,10,37,255,265,24,23,-1
+2023,PHI,Philadelphia Flyers,82,26,3,2,13,38,222,277,26,25,-1
+2023,ARI,Arizona Coyotes,82,20,5,3,14,40,228,299,27,28,-1
+2023,MTL,Montréal Canadiens,82,21,5,5,6,45,232,307,28,27,-1
+2023,SJS,San Jose Sharks,82,16,5,1,16,44,234,321,29,30,-1
+2023,CHI,Chicago Blackhawks,82,18,6,2,7,49,204,301,30,29,-1
+2023,CBJ,Columbus Blue Jackets,82,15,9,1,9,48,214,330,30,31,-1
+2023,ANA,Anaheim Ducks,82,13,7,3,12,47,209,338,32,32,-1
+2024,NYR,New York Rangers,82,43,8,4,4,23,282,229,1,4,2
+2024,DAL,Dallas Stars,82,40,8,4,9,21,298,234,2,7,2
+2024,CAR,Carolina Hurricanes,82,44,6,2,7,23,279,216,3,2,1
+2024,WPG,Winnipeg Jets,82,46,6,0,6,24,259,199,4,1,0
+2024,FLA,Florida Panthers,82,42,7,3,6,24,268,200,4,5,4
+2024,VAN,Vancouver Canucks,82,44,6,0,9,23,279,223,6,2,1
+2024,BOS,Boston Bruins,82,36,7,4,15,20,267,224,6,12,1
+2024,COL,Colorado Avalanche,82,42,6,2,7,25,304,254,8,5,1
+2024,EDM,Edmonton Oilers,82,39,8,2,6,27,294,237,9,8,3
+2024,TOR,Toronto Maple Leafs,82,33,8,5,10,26,303,263,10,14,0
+2024,NSH,Nashville Predators,82,38,6,3,5,30,269,248,11,9,0
+2024,LAK,Los Angeles Kings,82,37,5,2,11,27,256,215,11,10,0
+2024,TBL,Tampa Bay Lightning,82,37,5,3,8,29,291,268,13,10,0
+2024,VGK,Vegas Golden Knights,82,34,7,4,8,29,267,245,13,13,0
+2024,NYI,New York Islanders,82,29,9,1,16,27,246,263,15,23,0
+2024,STL,St. Louis Blues,82,31,7,5,6,33,239,250,16,21,-1
+2024,WSH,Washington Capitals,82,32,4,4,11,31,220,257,17,17,0
+2024,DET,Detroit Red Wings,82,27,11,3,9,32,278,274,17,26,-1
+2024,PIT,Pittsburgh Penguins,82,32,4,2,12,32,255,251,19,17,-1
+2024,MIN,Minnesota Wild,82,32,4,3,9,34,251,263,20,17,-1
+2024,PHI,Philadelphia Flyers,82,30,4,4,11,33,235,261,20,22,-1
+2024,BUF,Buffalo Sabres,82,33,4,2,6,37,246,244,22,14,-1
+2024,NJD,New Jersey Devils,82,33,5,0,5,39,264,283,23,14,-1
+2024,CGY,Calgary Flames,82,32,6,0,5,39,253,271,23,17,-1
+2024,SEA,Seattle Kraken,82,28,3,3,13,35,217,236,23,24,-1
+2024,OTT,Ottawa Senators,82,25,7,5,4,41,255,281,26,27,-1
+2024,ARI,Arizona Coyotes,82,28,6,2,5,41,256,274,27,24,-1
+2024,MTL,Montréal Canadiens,82,20,6,4,16,36,236,289,28,30,-1
+2024,CBJ,Columbus Blue Jackets,82,21,3,3,12,43,237,300,29,28,-1
+2024,ANA,Anaheim Ducks,82,21,5,1,5,50,204,295,30,28,-1
+2024,CHI,Chicago Blackhawks,82,17,5,1,6,53,179,290,31,31,-1
+2024,SJS,San Jose Sharks,82,14,4,1,9,54,181,331,32,32,-1
+2025,WPG,Winnipeg Jets,82,43,11,2,4,22,277,191,1,2,1
+2025,WSH,Washington Capitals,82,43,6,2,9,22,288,232,2,2,1
+2025,VGK,Vegas Golden Knights,82,46,3,1,10,22,275,219,3,1,1
+2025,TOR,Toronto Maple Leafs,82,41,10,1,4,26,268,231,4,6,1
+2025,DAL,Dallas Stars,82,41,7,2,6,26,277,224,5,6,2
+2025,LAK,Los Angeles Kings,82,43,4,1,9,25,250,206,6,2,0
+2025,TBL,Tampa Bay Lightning,82,41,4,2,8,27,294,219,7,6,0
+2025,COL,Colorado Avalanche,82,40,5,4,4,29,277,234,7,9,0
+2025,EDM,Edmonton Oilers,82,36,12,0,5,29,259,236,9,11,3
+2025,CAR,Carolina Hurricanes,82,42,5,0,5,30,266,233,10,5,2
+2025,FLA,Florida Panthers,82,37,4,6,4,31,252,223,11,10,4
+2025,OTT,Ottawa Senators,82,35,9,1,7,30,243,234,12,13,0
+2025,MIN,Minnesota Wild,82,33,9,3,7,30,228,239,12,15,0
+2025,STL,St. Louis Blues,82,32,8,4,8,30,254,233,14,16,0
+2025,CGY,Calgary Flames,82,31,5,5,14,27,225,238,14,17,-1
+2025,NJD,New Jersey Devils,82,36,4,2,7,33,242,222,16,11,0
+2025,MTL,Montréal Canadiens,82,30,8,2,11,31,245,265,16,18,0
+2025,VAN,Vancouver Canucks,82,28,7,3,14,30,236,253,18,23,-1
+2025,UTA,Utah,82,30,7,1,13,31,241,251,19,18,-1
+2025,CBJ,Columbus Blue Jackets,82,30,4,6,9,33,273,268,19,18,-1
+2025,DET,Detroit Red Wings,82,30,6,3,8,35,238,259,21,18,-1
+2025,NYR,New York Rangers,82,35,3,1,7,36,256,255,22,13,-1
+2025,NYI,New York Islanders,82,28,5,2,12,35,224,260,23,23,-1
+2025,PIT,Pittsburgh Penguins,82,24,9,1,12,36,243,293,24,27,-1
+2025,ANA,Anaheim Ducks,82,24,7,4,10,37,221,263,24,27,-1
+2025,BUF,Buffalo Sabres,82,29,3,4,7,39,269,289,26,22,-1
+2025,SEA,Seattle Kraken,82,28,5,2,6,41,247,265,27,23,-1
+2025,BOS,Boston Bruins,82,26,7,0,10,39,222,272,27,26,-1
+2025,PHI,Philadelphia Flyers,82,21,6,6,10,39,238,286,27,30,-1
+2025,NSH,Nashville Predators,82,24,4,2,8,44,214,274,30,27,-1
+2025,CHI,Chicago Blackhawks,82,20,3,2,11,46,226,296,31,31,-1
+2025,SJS,San Jose Sharks,82,14,4,2,12,50,210,315,32,32,-1
+2026,COL,Colorado Avalanche,82,48,3,4,11,16,302,203,1,1,2
+2026,CAR,Carolina Hurricanes,82,39,9,5,7,22,296,240,2,4,4
+2026,DAL,Dallas Stars,82,38,6,6,12,20,279,226,3,5,0
+2026,BUF,Buffalo Sabres,82,42,3,5,9,23,288,241,4,2,1
+2026,TBL,Tampa Bay Lightning,82,40,6,4,6,26,290,231,5,3,0
+2026,MTL,Montréal Canadiens,82,34,10,4,10,24,283,256,5,8,2
+2026,MIN,Minnesota Wild,82,31,11,4,12,24,272,240,7,15,1
+2026,BOS,Boston Bruins,82,33,8,4,10,27,272,250,8,10,0
+2026,OTT,Ottawa Senators,82,38,3,3,11,27,278,246,9,5,0
+2026,PIT,Pittsburgh Penguins,82,34,4,3,16,25,293,268,10,8,0
+2026,PHI,Philadelphia Flyers,82,27,6,10,12,27,250,243,10,23,1
+2026,WSH,Washington Capitals,82,37,4,2,9,30,263,244,12,7,-1
+2026,VGK,Vegas Golden Knights,82,30,8,1,17,26,265,250,12,16,3
+2026,EDM,Edmonton Oilers,82,32,9,0,11,30,282,269,14,13,0
+2026,UTA,Utah,82,33,10,0,6,33,268,240,15,10,0
+2026,DET,Detroit Red Wings,82,30,9,2,10,31,241,258,15,16,-1
+2026,CBJ,Columbus Blue Jackets,82,28,5,7,12,30,253,253,15,20,-1
+2026,ANA,Anaheim Ducks,82,26,9,8,6,33,273,288,15,26,1
+2026,NYI,New York Islanders,82,29,10,4,5,34,233,241,19,18,-1
+2026,LAK,Los Angeles Kings,82,22,8,5,20,27,225,247,20,30,0
+2026,NJD,New Jersey Devils,82,29,9,4,3,37,230,254,21,18,-1
+2026,STL,St. Louis Blues,82,33,3,1,12,33,231,258,22,10,-1
+2026,NSH,Nashville Predators,82,28,5,5,10,34,247,269,22,20,-1
+2026,SJS,San Jose Sharks,82,27,10,2,8,35,251,292,22,23,-1
+2026,FLA,Florida Panthers,82,32,3,5,4,38,251,276,25,13,-1
+2026,WPG,Winnipeg Jets,82,28,5,2,12,35,231,260,26,20,-1
+2026,SEA,Seattle Kraken,82,26,6,2,11,37,226,263,27,26,-1
+2026,TOR,Toronto Maple Leafs,82,23,8,1,14,36,253,299,28,29,-1
+2026,CGY,Calgary Flames,82,27,3,4,9,39,212,259,29,23,-1
+2026,NYR,New York Rangers,82,25,6,3,9,39,238,250,29,28,-1
+2026,CHI,Chicago Blackhawks,82,22,4,3,14,39,213,275,31,30,-1
+2026,VAN,Vancouver Canucks,82,15,4,6,8,49,216,316,32,32,-1
