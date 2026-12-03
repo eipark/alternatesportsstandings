@@ -1,0 +1,31 @@
+import { ImageResponse } from "next/og";
+import { loadFonts } from "@/lib/fonts";
+import { resolve } from "@/lib/view";
+import { cardSize, renderCard, SIZES, type Format } from "@/lib/cards";
+
+export const runtime = "nodejs";
+export const revalidate = 1800;
+
+export async function GET(req: Request, ctx: { params: Promise<{ league: string; system: string; view: string[] }> }) {
+  const { league: l, system: s, view } = await ctx.params;
+  const v = view[0] === "league" ? [] : view;
+  const r = resolve(l, s, v);
+  if (!r) return new Response("Not found", { status: 404 });
+  const url = new URL(req.url);
+  const f = url.searchParams.get("format");
+  const format: Format = f && f in SIZES ? (f as Format) : "og";
+  const data = await r.league.load();
+  const el = renderCard(data, r.system, r.view, format);
+  if (!el) return new Response("Unknown team", { status: 404 });
+  const [width, height] = cardSize(r.view, format);
+  const name = `${l}-${r.system.slug}-${r.view.kind === "team" ? r.view.team.toLowerCase() : r.view.scope}-${format}.png`;
+  return new ImageResponse(el, {
+    width,
+    height,
+    fonts: await loadFonts(),
+    headers: {
+      "Cache-Control": "public, s-maxage=1800, stale-while-revalidate=86400",
+      ...(url.searchParams.get("download") ? { "Content-Disposition": `attachment; filename="${name}"` } : {}),
+    },
+  });
+}

@@ -1,0 +1,169 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { resolve, viewPath, cardPath } from "@/lib/view";
+import { PRESETS } from "@/lib/systems";
+import { movers, ord, playoffSwaps, standings, type Row } from "@/lib/standings";
+import { SystemPicker } from "@/components/SystemPicker";
+import { ShareBar } from "@/components/ShareBar";
+import { Slope } from "@/components/Slope";
+import type { LeagueData } from "@/lib/types";
+
+export const revalidate = 1800;
+
+type Props = { params: Promise<{ league: string; system: string; view?: string[] }> };
+
+const fmtDate = (iso: string) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+
+function caption(data: LeagueData, sysName: string, scopeId: string, rows: Row[]) {
+  const scope = data.league.scopes.find((s) => s.id === scopeId)!;
+  const m = movers(rows, 1)[0];
+  if (!m) return `If the NHL used ${sysName} points, the ${scope.long} order wouldn't change.`;
+  return `If the NHL used ${sysName} points, the ${m.name} would ${m.delta > 0 ? "climb" : "fall"} ${Math.abs(m.delta)} spot${Math.abs(m.delta) > 1 ? "s" : ""} in the ${scope.long} (${ord(m.rankActual)} → ${ord(m.rankAlt)}).`;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { league, system, view } = await params;
+  const r = resolve(league, system, view);
+  if (!r) return {};
+  const data = await r.league.load();
+  const v0 = r.view;
+  const title = v0.kind === "team"
+    ? `${data.teams.find((t) => t.ab === v0.team)?.name ?? v0.team} under ${r.system.name}`
+    : `${r.system.headline}: ${r.league.scopes.find((s) => s.id === v0.scope)?.long}`;
+  const image = cardPath(r.league.id, r.system.slug, r.view, "og");
+  return {
+    title,
+    description: r.system.blurb,
+    openGraph: { title, description: r.system.blurb, images: [{ url: image, width: 1200, height: 630 }] },
+    twitter: { card: "summary_large_image", title, description: r.system.blurb, images: [image] },
+  };
+}
+
+export default async function Page({ params }: Props) {
+  const { league: l, system: s, view: v } = await params;
+  const r = resolve(l, s, v);
+  if (!r) notFound();
+  const { league, system, view } = r;
+  const data = await league.load();
+  const scopeId = view.kind === "scope" ? view.scope : "league";
+  const rows = standings(data, system.w, scopeId);
+  const team = view.kind === "team" ? standings(data, system.w, "league").find((t) => t.ab === view.team) : null;
+  if (view.kind === "team" && !team) notFound();
+
+  const path = viewPath(league.id, system.slug, view);
+  const base = viewPath(league.id, "__SYS__", view);
+  const teamHref = (ab: string) => viewPath(league.id, system.slug, { kind: "team", team: ab });
+  const swaps = playoffSwaps(data, system.w);
+  const m = movers(rows);
+  let cap = "";
+  if (team) {
+    const po = team.inAlt !== team.inActual ? (team.inAlt ? ", and they'd make the playoffs" : ", and they'd miss the playoffs") : "";
+    cap = `If the NHL used ${system.name} points, the ${team.name} would have ${team.alt} points (not ${team.actual}) and rank ${ord(team.rankAlt)} in the league${po}.`;
+  } else cap = caption(data, system.name, scopeId, rows);
+  cap += ` #NHL`;
+
+  return (
+    <>
+      <div className="rink" />
+      <header className="band">
+        <div className="wrap">
+          <div className="top">
+            <div>
+              <h1>{team ? team.name : system.headline}</h1>
+              <p className="sub">
+                {team ? `${system.headline}. ` : ""}{system.blurb} {data.live ? `Live ${league.season} standings, updated ${fmtDate(data.asOf)}.` : `${league.season} standings through ${fmtDate(data.asOf)}.`}
+              </p>
+            </div>
+            <SystemPicker presets={PRESETS.map(({ slug, name }) => ({ slug, name }))} current={system.slug} weights={system.w} base={base} />
+          </div>
+          <nav className="ctl scopes" aria-label="View">
+            <span className="lbl">View</span>
+            {league.scopes.map((sc) => (
+              <Link key={sc.id} className="chip" aria-pressed={view.kind === "scope" && view.scope === sc.id} href={viewPath(league.id, system.slug, { kind: "scope", scope: sc.id })} scroll={false}>{sc.name}</Link>
+            ))}
+          </nav>
+          <ShareBar path={path} caption={cap} imagePath={cardPath(league.id, system.slug, view, "post")} downloadPath={cardPath(league.id, system.slug, view, "post", true)} />
+        </div>
+      </header>
+
+      <main className="band" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          {team ? (
+            <section className="grid">
+              <div className="panel teamhero">
+                <div className="pts">
+                  <div><span>Actual</span><b className="mute">{team.actual}</b></div>
+                  <div className="arrow">→</div>
+                  <div><span>{system.name}</span><b>{team.alt}</b></div>
+                </div>
+                <p className="ranks">
+                  {`${ord(team.rankActual)} → ${ord(team.rankAlt)} in the NHL. `}
+                  {team.inAlt && !team.inActual ? <strong className="up">Into the playoffs.</strong> : !team.inAlt && team.inActual ? <strong className="down">Out of the playoffs.</strong> : team.inAlt ? "Still a playoff team." : "Still outside the playoffs."}
+                </p>
+                <table className="mini">
+                  <tbody>
+                    <tr><td>Regulation wins</td><td>{team.o.rw}</td></tr>
+                    <tr><td>OT wins</td><td>{team.o.otw}</td></tr>
+                    <tr><td>Shootout wins</td><td>{team.o.sow}</td></tr>
+                    <tr><td>OT losses</td><td>{team.o.otl}</td></tr>
+                    <tr><td>Shootout losses</td><td>{team.o.sol}</td></tr>
+                    <tr><td>Regulation losses</td><td>{team.o.rl}</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="card" src={cardPath(league.id, system.slug, view, "post")} alt={`${team.name} share card`} width={1080} height={1350} />
+            </section>
+          ) : (
+            <div className="grid">
+              <section className="panel"><Slope rows={rows} altName={system.name} teamHref={teamHref} /></section>
+              <aside>
+                <h2>Biggest movers</h2>
+                {m.length ? m.map((t) => (
+                  <Link key={t.ab} href={teamHref(t.ab)} className="mv">
+                    <span className="sw" style={{ background: t.color }} />
+                    <div><b>{t.name}</b><small>{`${ord(t.rankActual)} → ${ord(t.rankAlt)} · ${t.actual} → ${t.alt} pts · ${t.o.rw} of ${t.o.rw + t.o.otw + t.o.sow} wins in regulation`}</small></div>
+                    <span className={`d ${t.delta > 0 ? "up" : "down"}`}>{t.delta > 0 ? "▲" : "▼"}{Math.abs(t.delta)}</span>
+                  </Link>
+                )) : <p className="sub">No team changes places in this view.</p>}
+                <h2 style={{ marginTop: 24 }}>Playoff picture</h2>
+                {["E", "W"].map((c) => {
+                  const inn = swaps.in.filter((t) => t.conf === c), out = swaps.out.filter((t) => t.conf === c);
+                  return (
+                    <p key={c} className="po"><b>{c === "E" ? "East" : "West"}:</b>{" "}
+                      {inn.length + out.length ? <>{inn.map((t) => <Link key={t.ab} href={teamHref(t.ab)} className="tag in">▲ {t.ab} in</Link>)}{out.map((t) => <Link key={t.ab} href={teamHref(t.ab)} className="tag out">▼ {t.ab} out</Link>)}</> : "Same 8 teams make it."}
+                    </p>
+                  );
+                })}
+              </aside>
+            </div>
+          )}
+
+          <section style={{ marginTop: 36 }}>
+            <h2>{team ? "NHL standings" : `${league.scopes.find((x) => x.id === scopeId)!.long} standings`}</h2>
+            <div className="scroll">
+              <table>
+                <thead><tr><th>#</th><th>Team</th><th className="hide-s">GP</th><th title="Regulation wins">RW</th><th title="Overtime and shootout wins">OT/SO W</th><th title="Overtime and shootout losses">OT/SO L</th><th className="hide-s" title="Regulation losses">RL</th><th>{system.name}</th><th>Actual</th><th>Rank Δ</th></tr></thead>
+                <tbody>
+                  {(team ? standings(data, system.w, "league") : rows).map((t) => (
+                    <tr key={t.ab} className={team?.ab === t.ab ? "hl" : undefined}>
+                      <td>{t.rankAlt}</td>
+                      <td className="tm"><Link href={teamHref(t.ab)}><i style={{ background: t.color }} />{t.name}</Link>{t.inAlt && <span className="pin" title="Playoff spot">P</span>}</td>
+                      <td className="hide-s">{t.gp}</td><td>{t.o.rw}</td><td>{t.o.otw + t.o.sow}</td><td>{t.o.otl + t.o.sol}</td><td className="hide-s">{t.o.rl}</td>
+                      <td className="big">{t.alt}</td><td>{t.actual}</td>
+                      <td className={`d ${t.delta > 0 ? "up" : t.delta < 0 ? "down" : "flat"}`}>{t.delta ? `${t.delta > 0 ? "▲" : "▼"}${Math.abs(t.delta)}` : "–"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="note">
+              Data: {data.live ? "NHL standings API" : "standings snapshot"}. Ties broken by games played, regulation wins, then goal differential. P marks a playoff spot under {system.name} using the NHL format: top 3 in each division plus 2 wild cards per conference.
+            </p>
+          </section>
+        </div>
+      </main>
+    </>
+  );
+}
