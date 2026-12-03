@@ -31,6 +31,7 @@ Every page sets `og:image` / `twitter:image` to its own card, so links unfurl wi
 - `lib/types.ts` — every game ends in one of six outcomes (`rw`, `otw`, `sow`, `otl`, `sol`, `rl`). A point system is just a weight per outcome.
 - `lib/systems.ts` — preset systems and slug parsing. Add a preset by adding an entry.
 - `lib/leagues/nhl.ts` — loads `api-web.nhle.com/v1/standings/now` (cached 30 min), falls back to `nhl-snapshot.json` if the API is down. Also defines scopes and the playoff format.
+- `lib/leagues/nba.ts` + `nba-systems.ts` — NBA (prototype): every finished regular-season game from ESPN's public scoreboard (one request per day; finished days cached a week), tallied into per-team counters (reg/OT wins and losses, wins by 15+, losses by 5 or fewer, quarters won). Ranked by points per game, since the real table is win %. Presets: `/nba/3-2-1-0`, `/nba/rugby`, `/nba/quarters`, `/nba/3-1-1-0`. Falls back to `nba-snapshot.json`.
 - `lib/leagues/index.ts` — league registry. A new league is a new `LeagueDef` here.
 - `lib/standings.ts` — ranking (tiebreaks: points, fewer GP, RW, goal diff), deltas, movers, playoff swaps.
 - `lib/cards.tsx` + `app/api/card/...` — share images rendered with `next/og` using the bundled Barlow fonts in `assets/fonts`.

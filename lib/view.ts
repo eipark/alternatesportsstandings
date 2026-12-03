@@ -1,13 +1,13 @@
 import { getLeague } from "./leagues";
-import { parseSystem } from "./systems";
 
 export type View = { kind: "scope"; scope: string } | { kind: "team"; team: string };
 
 /** Parse /[league]/[system]/[...view] into something renderable, or null for a 404. */
 export function resolve(leagueId: string, systemSlug: string, view: string[] = []) {
   const league = getLeague(leagueId);
-  const system = parseSystem(systemSlug);
-  if (!league || !system) return null;
+  if (!league) return null;
+  const system = league.parseSystem(systemSlug);
+  if (!system) return null;
   let v: View = { kind: "scope", scope: league.scopes[0].id };
   if (view[0] === "team" && view[1]) v = { kind: "team", team: view[1].toUpperCase() };
   else if (view[0]) {

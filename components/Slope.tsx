@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Row } from "@/lib/standings";
 
 /** Rank-to-rank slope chart. Lines are a stretched SVG; labels are HTML so text never scales. */
-export function Slope({ rows, altName, teamHref }: { rows: Row[]; altName: string; teamHref: (ab: string) => string }) {
+export function Slope({ rows, altName, teamHref, actualUnit = "pts", altUnit = "pts" }: { rows: Row[]; altName: string; teamHref: (ab: string) => string; actualUnit?: string; altUnit?: string }) {
   const n = rows.length;
   const rh = n > 16 ? 24 : n > 8 ? 30 : 44;
   const H = n * rh;
@@ -13,12 +13,12 @@ export function Slope({ rows, altName, teamHref }: { rows: Row[]; altName: strin
   return (
     <div className="slope">
       <style>{hover}</style>
-      <div className="heads"><span>Actual rank · pts</span><span>{altName} rank · pts</span></div>
+      <div className="heads"><span>Actual rank · {actualUnit}</span><span>{altName} rank · {altUnit}</span></div>
       <div className="slope-body" style={{ height: H }}>
         <div className="slope-col left">
           {byActual.map((t) => (
             <Link key={t.ab} href={teamHref(t.ab)} className="lab" data-t={t.ab} style={{ top: y(t.rankActual) }}>
-              {t.rankActual}. {t.ab} <em>{t.actual}</em>
+              {t.rankActual}. {t.ab} <em>{t.actualText}</em>
             </Link>
           ))}
         </div>
@@ -30,7 +30,7 @@ export function Slope({ rows, altName, teamHref }: { rows: Row[]; altName: strin
         <div className="slope-col right">
           {rows.map((t) => (
             <Link key={t.ab} href={teamHref(t.ab)} className="lab" data-t={t.ab} style={{ top: y(t.rankAlt) }}>
-              {t.rankAlt}. {t.ab} <em>{t.alt}</em>
+              {t.rankAlt}. {t.ab} <em>{t.altText}</em>
               {t.delta !== 0 && <b style={{ color: col(t.delta) }}>{t.delta > 0 ? "▲" : "▼"}{Math.abs(t.delta)}</b>}
             </Link>
           ))}
