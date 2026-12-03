@@ -30,7 +30,6 @@ export function ShareBar({ path, caption, imagePath, downloadPath }: { path: str
       say("Image copied");
     } catch { say("Your browser can't copy images; use Download"); }
   }
-  const x = `https://twitter.com/intent/tweet?text=${encodeURIComponent(caption)}&url=${encodeURIComponent(typeof window === "undefined" ? path : url())}`;
 
   return (
     <div className="share">
@@ -38,7 +37,7 @@ export function ShareBar({ path, caption, imagePath, downloadPath }: { path: str
       <a className="btn alt" href={downloadPath}>Download image</a>
       <button className="chip" onClick={copyImage}>Copy image</button>
       <button className="chip" onClick={() => copy(url(), "Link copied")}>Copy link</button>
-      <a className="chip" href={x} target="_blank" rel="noopener noreferrer">Post on X</a>
+      <a className="chip" href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(caption)}`} target="_blank" rel="noopener noreferrer" onClick={(e) => { e.currentTarget.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(caption)}&url=${encodeURIComponent(url())}`; }}>Post on X</a>
       <span className="status" role="status">{msg}</span>
     </div>
   );
