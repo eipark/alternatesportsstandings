@@ -11,7 +11,9 @@ import { ShareBar } from "@/components/ShareBar";
 import { Slope } from "@/components/Slope";
 import { Logo } from "@/components/Logo";
 import { scopeCaption, teamCaption } from "@/lib/captions";
-import type { LeagueData } from "@/lib/types";
+import { JsonLd } from "@/components/JsonLd";
+import { SiteFooter } from "@/components/SiteFooter";
+import { abs, breadcrumbLd, faqFor, faqLd, isIndexable, scopeAnalysis, seoTitle, systemCopy, teamAnalysis } from "@/lib/seo";
 
 export const revalidate = 1800;
 
@@ -26,9 +28,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!r) return {};
   const data = await r.league.load();
   const v0 = r.view;
-  const title = v0.kind === "team"
-    ? `${data.teams.find((t) => t.ab === v0.team)?.name ?? v0.team} under ${r.system.name}`
-    : `${r.system.headline}: ${r.league.scopes.find((s) => s.id === v0.scope)?.long}`;
+  const scopeLong = v0.kind === "scope" ? r.league.scopes.find((s) => s.id === v0.scope)!.long : "";
+  const teamName = v0.kind === "team" ? data.teams.find((t) => t.ab === v0.team)?.name : undefined;
+  if (v0.kind === "team" && !teamName) return {};
+  const title = seoTitle(teamName ?? scopeLong, r.system);
+  const path = viewPath(r.league.id, r.system.slug, r.view);
   const image = cardPath(r.league.id, r.system.slug, r.view, "og", false, imageVersion(data.asOf));
   // Link previews lead with the result, including who moves into or out of a playoff spot.
   const teamRow = v0.kind === "team" ? standings(data, r.system.w, "league").find((t) => t.ab === v0.team) : undefined;
@@ -40,7 +44,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    openGraph: { title, description, images: [{ url: image, width: 1200, height: 630 }] },
+    alternates: { canonical: path },
+    // Custom point systems are an endless URL space: let crawlers follow links but not index them.
+    robots: isIndexable(r.system) ? undefined : { index: false, follow: true },
+    openGraph: { title, description, url: path, type: "website", siteName: "Alternate Sports Standings", images: [{ url: image, width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
@@ -61,6 +68,21 @@ export default async function Page({ params }: Props) {
   const teamHref = (ab: string) => viewPath(league.id, system.slug, { kind: "team", team: ab });
   const swaps = playoffSwaps(data, system.w);
   const m = movers(rows);
+  const copy = systemCopy(system);
+  const scopeLong = league.scopes.find((x) => x.id === scopeId)!.long;
+  const all = team ? standings(data, system.w, "league") : null;
+  const crumbs = [
+    { name: `${league.name} alternate standings`, path: `/${league.id}` },
+    { name: system.name, path: viewPath(league.id, system.slug, { kind: "scope", scope: "league" }) },
+    ...(team ? [{ name: team.name, path }] : scopeId !== "league" ? [{ name: scopeLong, path }] : []),
+  ];
+  const faq = faqFor(system);
+  // The same view under each preset system: the strongest internal links for "X standings under Y" searches.
+  const others = PRESETS.filter((p) => p.slug !== system.slug).map((p) => {
+    const r = team ? standings(data, p.w, "league").find((t) => t.ab === team.ab)! : null;
+    return { p, href: viewPath(league.id, p.slug, view), r };
+  });
+  const rivals = team ? all!.filter((t) => t.div === team.div && t.ab !== team.ab) : [];
   let cap = team ? teamCaption(team, system.headline) : scopeCaption(rows, league.scopes.find((x) => x.id === scopeId)!.long, system.headline);
   cap += ` #NHL`;
 
@@ -75,7 +97,11 @@ export default async function Page({ params }: Props) {
               {league.id === "nhl" && <Link className="insight desk" href="/nhl/insights/ot-wins">Do OT wins matter in the playoffs? →</Link>}
             </div>
           </div>
-          <h1 className={team ? "withlogo" : undefined}>{team && <Logo team={team} h={56} />}{team ? team.name : system.headline}</h1>
+          <nav className="crumb" aria-label="Breadcrumb">{crumbs.map((c, i) => <span key={c.path}>{i > 0 && " / "}{i < crumbs.length - 1 ? <Link href={c.path}>{c.name}</Link> : c.name}</span>)}</nav>
+          <h1 className={team ? "withlogo" : undefined}>
+            {team && <Logo team={team} h={56} />}
+            <span>{team ? team.name : system.headline}<span className="h1k">{team ? "" : `${scopeLong} `}standings {copy.phrase}, {league.season}</span></span>
+          </h1>
           <p className="sub">
             {team ? `${system.headline}. ` : ""}{system.blurb} {data.live ? `Live ${league.season} standings, updated ${fmtDate(data.asOf)}.` : `${league.season} standings through ${fmtDate(data.asOf)}.`}
           </p>
@@ -167,8 +193,45 @@ export default async function Page({ params }: Props) {
               Data: {data.live ? "NHL standings API" : "standings snapshot"}. Ties broken by games played, regulation wins, then goal differential. A green bar beside the rank marks a playoff spot under {system.name} using the NHL format: top 3 in each division plus 2 wild cards per conference.
             </p>
           </section>
+
+          <section className="seo">
+            <div className="prose">
+              <h2>{team ? `How the ${team.short} fare ${copy.phrase}` : copy.how}</h2>
+              {team ? teamAnalysis(team, system, data).map((t, i) => <p key={i}>{t}</p>) : <p>{scopeAnalysis(rows, system, scopeLong)}</p>}
+              {team && <h2>{copy.how}</h2>}
+              {copy.about.map((t, i) => <p key={i}>{t}</p>)}
+            </div>
+            <div className="prose">
+              <h2>{team ? `The ${team.short} under other point systems` : `${scopeLong} under other point systems`}</h2>
+              <ul className="links">
+                {others.map(({ p, href, r }) => (
+                  <li key={p.slug}><Link href={href}>{team ? `${team.name} standings ${systemCopy(p).short}` : `${scopeLong} standings ${systemCopy(p).short}`}</Link>{r && <small>{` ${r.alt} pts, ${ord(r.rankAlt)} in the NHL`}</small>}</li>
+                ))}
+              </ul>
+              {team && (
+                <>
+                  <h2>{`${team.div} Division rivals ${copy.phrase}`}</h2>
+                  <ul className="links">
+                    {rivals.map((t) => <li key={t.ab}><Link href={teamHref(t.ab)}>{t.name}</Link><small>{` ${t.alt} pts, ${ord(t.rankAlt)} in the NHL`}</small></li>)}
+                  </ul>
+                </>
+              )}
+              <h2>Questions</h2>
+              {faq.map((f) => <details key={f.q} className="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}
+            </div>
+          </section>
         </div>
       </main>
+      <SiteFooter />
+      <JsonLd data={[
+        breadcrumbLd(crumbs),
+        faqLd(faq),
+        {
+          "@context": "https://schema.org", "@type": "WebPage", url: abs(path), name: team ? `${team.name} standings ${copy.phrase}` : `${scopeLong} standings ${copy.phrase}`,
+          dateModified: data.asOf, isPartOf: { "@type": "WebSite", name: "Alternate Sports Standings", url: abs("/") },
+          ...(team ? { about: { "@type": "SportsTeam", name: team.name, sport: "Ice hockey", memberOf: { "@type": "SportsOrganization", name: "National Hockey League" } } } : {}),
+        },
+      ]} />
     </>
   );
 }
