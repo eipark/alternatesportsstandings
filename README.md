@@ -11,7 +11,7 @@ npm test         # vitest
 npm run build
 ```
 
-Deploys as-is to Vercel (Next.js 15, App Router). Set `NEXT_PUBLIC_SITE_URL` to the public URL so link previews use absolute image URLs (on Vercel, `VERCEL_PROJECT_PRODUCTION_URL` is used automatically).
+Hosted on Netlify (https://alternatesportsstandings.netlify.app), which builds and deploys every push to `main` using `netlify.toml` and the Next.js runtime plugin. `NEXT_PUBLIC_SITE_URL` is set in Netlify so link previews use absolute image URLs.
 
 ## URLs
 
