@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = v0.kind === "team"
     ? `${data.teams.find((t) => t.ab === v0.team)?.name ?? v0.team} under ${r.system.name}`
     : `${r.system.headline}: ${r.league.scopes.find((s) => s.id === v0.scope)?.long}`;
-  const image = `${cardPath(r.league.id, r.system.slug, r.view, "og")}&v=${imageVersion(data.asOf)}`;
+  const image = cardPath(r.league.id, r.system.slug, r.view, "og", false, imageVersion(data.asOf));
   // Link previews lead with the result, including who moves into or out of a playoff spot.
   const teamRow = v0.kind === "team" ? standings(data, r.system.w, "league").find((t) => t.ab === v0.team) : undefined;
   const description = teamRow
@@ -92,7 +92,7 @@ export default async function Page({ params }: Props) {
             ))}
             {league.id === "nhl" && <Link className="tab-insight" href="/nhl/insights/ot-wins">OT wins →</Link>}
           </nav>
-            <ShareBar path={path} caption={cap} imagePath={cardPath(league.id, system.slug, view, "post")} downloadPath={cardPath(league.id, system.slug, view, "post", true)} />
+            <ShareBar path={path} caption={cap} imagePath={cardPath(league.id, system.slug, view, "post", false, imageVersion(data.asOf))} downloadPath={cardPath(league.id, system.slug, view, "post", true, imageVersion(data.asOf))} />
           </div>
           {team ? (
             <section className="grid">
@@ -118,7 +118,7 @@ export default async function Page({ params }: Props) {
                 </table>
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="card" src={cardPath(league.id, system.slug, view, "post")} alt={`${team.name} share card`} width={1080} height={1350} />
+              <img className="card" src={cardPath(league.id, system.slug, view, "post", false, imageVersion(data.asOf))} alt={`${team.name} share card`} width={1080} height={1350} />
             </section>
           ) : (
             <div className="grid">

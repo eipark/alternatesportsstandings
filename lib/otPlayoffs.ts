@@ -1,3 +1,4 @@
+import { cardTail } from "./cardUrl";
 /* "Are OT/SO wins fool's gold?" analysis: NHL regular seasons 2005-06..2025-26 (2019-20 excluded)
    joined to every playoff series 2006..2026. Raw data + provenance in lib/data/ot-playoffs/. */
 import raw from "./data/ot-playoffs/nhl.json";
@@ -113,8 +114,6 @@ export function otPath(v: { era?: EraId; team?: TeamSeason }) {
   if (v.team) return `${BASE_PATH}/team/${slugOf(v.team)}`;
   return v.era && v.era !== "all" ? `${BASE_PATH}/${v.era}` : BASE_PATH;
 }
-export function otCardPath(v: { team?: TeamSeason }, format: "og" | "post", download = false) {
-  const q = new URLSearchParams({ format });
-  if (download) q.set("download", "1");
-  return `/api/insights/ot-wins/card/${v.team ? `team/${slugOf(v.team)}` : "verdict"}?${q}`;
+export function otCardPath(v: { team?: TeamSeason }, format: "og" | "post", download = false, ver?: string) {
+  return `/api/insights/ot-wins/card/${v.team ? `team/${slugOf(v.team)}` : "verdict"}/${cardTail(format, download, ver)}`;
 }
