@@ -156,8 +156,8 @@ export default async function Page({ params }: Props) {
                 <tbody>
                   {(team ? standings(data, system.w, "league") : rows).map((t) => (
                     <tr key={t.ab} className={team?.ab === t.ab ? "hl" : undefined}>
-                      <td>{t.rankAlt}</td>
-                      <td className="tm"><Link href={teamHref(t.ab)}><Logo team={t} h={22} />{t.name}</Link>{t.inAlt && <span className="pin" title="Playoff spot">P</span>}</td>
+                      <td className={t.inAlt ? "inpo" : undefined} title={t.inAlt ? "Playoff spot" : undefined}>{t.rankAlt}</td>
+                      <td className="tm"><Link href={teamHref(t.ab)}><Logo team={t} h={22} />{t.name}</Link></td>
                       <td className="hide-s">{t.gp}</td>{parts.map((p) => <td key={p.abbr} className={p.hideS ? "hide-s" : undefined}>{sum(t, p.keys)}</td>)}
                       <td className="big">{t.altText}</td><td>{t.actualText}</td>
                       <td className={`d ${t.delta > 0 ? "up" : t.delta < 0 ? "down" : "flat"}`}>{t.delta ? `${t.delta > 0 ? "▲" : "▼"}${Math.abs(t.delta)}` : "–"}</td>
@@ -167,7 +167,7 @@ export default async function Page({ params }: Props) {
               </table>
             </div>
             <p className="note">
-              Data: {league.notes.source(data.live)}. {league.notes.tiebreak} P marks a playoff spot under {system.name} using {league.notes.playoffs}.
+              Data: {league.notes.source(data.live)}. {league.notes.tiebreak} A green bar beside the rank marks a playoff spot under {system.name} using {league.notes.playoffs}.
             </p>
           </section>
         </div>

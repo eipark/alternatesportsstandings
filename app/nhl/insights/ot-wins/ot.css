@@ -1,13 +1,12 @@
 /* OT/SO fool's gold insight page; scoped under .ot, reuses globals.css tokens */
-.ot{--gold:#a8741a}
-@media(prefers-color-scheme:dark){.ot{--gold:#f0b94a}}
+.ot{--gold:#ffd36b}
 .ot .crumb{font-size:14px;color:var(--mute);margin:0 0 10px}
 .ot .crumb a{text-decoration:none;font-weight:700}
 .ot .faint{opacity:.6;margin-left:4px}
 .ot .grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:stretch}
 @media(max-width:860px){.ot .grid{grid-template-columns:minmax(0,1fr)}}
 .ot .panel{padding:20px}
-.ot .verdict{font-size:18px;margin:16px 0 0;max-width:70ch}
+.ot .verdict{font-size:14px;margin:16px 0 0;max-width:70ch}
 .ot .small{font-size:15px}
 .ot .num{font-family:var(--f-display);font-weight:800}
 .ot .odds{display:grid;gap:18px;margin-top:14px}
@@ -31,8 +30,8 @@
 .ot .sec{margin-top:40px}
 .ot .fig{position:relative}
 .ot .fig svg{position:absolute;inset:0}
-.ot .fig text{font-family:var(--f-display),sans-serif;font-weight:600;font-size:15px;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
-.ot .fig .ax text{fill:var(--mute);font-size:14px}
+.ot .fig text{font-family:var(--f-num),monospace;font-weight:500;font-size:12px;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.ot .fig .ax text{fill:var(--mute);font-size:11px}
 .ot .fig .dot{cursor:pointer}
 .ot .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.35;padding:8px 10px;border-radius:8px;max-width:240px;z-index:2}
 .ot .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:8px}

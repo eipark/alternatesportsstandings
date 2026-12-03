@@ -1,6 +1,20 @@
 "use client";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { track } from "@/lib/analytics/track";
+
+/* 24px line icons (stroke = currentColor). */
+const I = {
+  share: <><path d="M12 3v12" /><path d="m7 8 5-5 5 5" /><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" /></>,
+  download: <><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></>,
+  image: <><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-4.5-4.5L6 21" /></>,
+  link: <><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" /><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" /></>,
+};
+const Icon = ({ d }: { d: ReactNode }) => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
+);
+const XLogo = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.2 8.2L23.3 22h-6.7l-5.2-6.8L5.4 22H2.3l7.7-8.8L1.9 2h6.8l4.7 6.2L18.9 2Zm-1.2 18h1.9L7.4 3.9H5.4L17.7 20Z" /></svg>
+);
 
 export function ShareBar({ path, caption, imagePath, downloadPath }: { path: string; caption: string; imagePath: string; downloadPath: string }) {
   const [msg, setMsg] = useState("");
@@ -37,11 +51,11 @@ export function ShareBar({ path, caption, imagePath, downloadPath }: { path: str
 
   return (
     <div className="share">
-      <button className="btn" onClick={share}>Share</button>
-      <a className="btn alt" href={downloadPath} onClick={() => track("download_image")}>Download<span className="desk">&nbsp;image</span></a>
-      <button className="chip desk" onClick={copyImage}>Copy image</button>
-      <button className="chip desk" onClick={() => { copy(url(), "Link copied"); track("copy_link"); }}>Copy link</button>
-      <a className="chip x" href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(caption)}`} target="_blank" rel="noopener noreferrer" onClick={(e) => { e.currentTarget.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(caption)}&url=${encodeURIComponent(url())}`; track("post_x"); }}>Post on X</a>
+      <button className="btn" onClick={share}><Icon d={I.share} />Share</button>
+      <a className="ic" href={downloadPath} onClick={() => track("download_image")} aria-label="Download image" title="Download image"><Icon d={I.download} /></a>
+      <button className="ic desk" onClick={copyImage} aria-label="Copy image" title="Copy image"><Icon d={I.image} /></button>
+      <button className="ic desk" onClick={() => { copy(url(), "Link copied"); track("copy_link"); }} aria-label="Copy link" title="Copy link"><Icon d={I.link} /></button>
+      <a className="ic x" href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(caption)}`} target="_blank" rel="noopener noreferrer" aria-label="Post on X" title="Post on X" onClick={(e) => { e.currentTarget.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(caption)}&url=${encodeURIComponent(url())}`; track("post_x"); }}><XLogo /></a>
       <span className="status" role="status">{msg}</span>
     </div>
   );

@@ -9,14 +9,14 @@ import type { Part, PointSystem, Weights } from "../types";
  */
 
 const HOCKEY_PARTS: Part[] = [
-  { label: "Reg wins", abbr: "RW", keys: ["rw"], color: "#4f86ff" },
-  { label: "OT wins", abbr: "OT W", keys: ["otw"], color: "#8fb0ff" },
-  { label: "OT losses", abbr: "OT L", keys: ["otl"], color: "#ff9aa2" },
-  { label: "Reg losses", abbr: "RL", keys: ["rl"], color: "#ff4d5a", hideS: true },
+  { label: "Reg wins", abbr: "RW", keys: ["rw"], tone: "up" },
+  { label: "OT wins", abbr: "OT W", keys: ["otw"], tone: "upSoft" },
+  { label: "OT losses", abbr: "OT L", keys: ["otl"], tone: "downSoft" },
+  { label: "Reg losses", abbr: "RL", keys: ["rl"], tone: "down", hideS: true },
 ];
 const WL: Part[] = [
-  { label: "Wins", abbr: "W", keys: ["rw", "otw"], color: "#4f86ff" },
-  { label: "Losses", abbr: "L", keys: ["rl", "otl"], color: "#ff4d5a", hideS: true },
+  { label: "Wins", abbr: "W", keys: ["rw", "otw"], tone: "up" },
+  { label: "Losses", abbr: "L", keys: ["rl", "otl"], tone: "down", hideS: true },
 ];
 
 const sys = (p: PointSystem) => p;
@@ -31,13 +31,13 @@ export const NBA_PRESETS: PointSystem[] = [
     slug: "rugby", name: "Rugby bonus", headline: "If the NBA used rugby bonus points",
     blurb: "4 points for a win, a bonus point for winning by 15 or more, and a bonus point for losing by 5 or fewer.",
     w: { rw: 4, otw: 4, w15: 1, l5: 1 }, footer: "4 per win · +1 win by 15+ · +1 loss by 5 or fewer",
-    parts: [WL[0], { label: "Blowout bonus", abbr: "15+ W", keys: ["w15"], color: "#8fb0ff" }, { label: "Close-loss bonus", abbr: "Close L", keys: ["l5"], color: "#ff9aa2" }, WL[1]],
+    parts: [WL[0], { label: "Blowout bonus", abbr: "15+ W", keys: ["w15"], tone: "upSoft" }, { label: "Close-loss bonus", abbr: "Close L", keys: ["l5"], tone: "downSoft" }, WL[1]],
   }),
   sys({
     slug: "quarters", name: "Every quarter counts", headline: "If every NBA quarter counted",
     blurb: "A point for every quarter you win, plus 2 for winning the game. Up to 6 a night.",
     w: { qw: 1, rw: 2, otw: 2 }, footer: "1 per quarter won · +2 per win",
-    parts: [WL[0], { label: "Quarters won", abbr: "Q won", keys: ["qw"], color: "#8fb0ff" }, WL[1]],
+    parts: [WL[0], { label: "Quarters won", abbr: "Q won", keys: ["qw"], tone: "upSoft" }, WL[1]],
   }),
   sys({
     slug: "3-1-1-0", name: "OT is a draw", headline: "If NBA overtime ended in a tie",

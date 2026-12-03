@@ -3,22 +3,23 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Analytics } from "@/components/Analytics";
 
-const barlow = localFont({ src: [{ path: "../assets/fonts/barlow-latin-500-normal.woff", weight: "500" }, { path: "../assets/fonts/barlow-latin-700-normal.woff", weight: "700" }], variable: "--f-text" });
-const cond = localFont({ src: [{ path: "../assets/fonts/barlow-condensed-latin-600-normal.woff", weight: "600" }, { path: "../assets/fonts/barlow-condensed-latin-800-normal.woff", weight: "800" }], variable: "--f-display" });
+const sans = localFont({ src: [{ path: "../assets/fonts/inter-500.ttf", weight: "500" }, { path: "../assets/fonts/inter-700.ttf", weight: "700" }], variable: "--f-text" });
+const mono = localFont({ src: [{ path: "../assets/fonts/jetbrains-mono-500.ttf", weight: "500" }, { path: "../assets/fonts/jetbrains-mono-800.ttf", weight: "800" }], variable: "--f-num" });
+const dots = localFont({ src: [{ path: "../assets/fonts/doto-700.ttf", weight: "700" }, { path: "../assets/fonts/doto-900.ttf", weight: "900" }], variable: "--f-display" });
 
 const site = process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
-  title: { default: "ASS · Alternate Sports Standings", template: "%s · ASS" },
-  applicationName: "ASS",
+  title: { default: "Alternate Sports Standings", template: "%s · Alternate Sports Standings" },
+  applicationName: "Alternate Sports Standings",
   description: "Sports standings re-scored under different point systems.",
 };
-export const viewport: Viewport = { themeColor: "#0a0f1d" };
+export const viewport: Viewport = { themeColor: "#08080a" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${barlow.variable} ${cond.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${dots.variable}`}>
       <body>{children}<Analytics /></body>
     </html>
   );

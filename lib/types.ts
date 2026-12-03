@@ -30,7 +30,8 @@ export interface Part {
   label: string;
   abbr: string;
   keys: string[];
-  color: string;
+  /** Bar/legend colour on share cards. */
+  tone: "up" | "upSoft" | "downSoft" | "down";
   /** Hide the table column on phones. */
   hideS?: boolean;
 }
