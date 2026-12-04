@@ -51,4 +51,6 @@ export interface LeagueDef {
   /** Returns the set of team abbreviations in a playoff spot. */
   playoffs: (teams: Team[], points: (t: Team) => number) => Set<string>;
   load: () => Promise<LeagueData>;
+  /** The most recent finished slate of games (or the one on `date`), with the standings going into it. Null if unavailable. */
+  night?: (date?: string) => Promise<import("./night").NightData | null>;
 }

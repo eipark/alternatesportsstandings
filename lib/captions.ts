@@ -1,4 +1,5 @@
 import { movers, ord, type Row } from "./standings";
+import { nightMovers, nightSwaps, type NightReport } from "./night";
 
 const list = (names: string[]) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`);
 const spots = (n: number) => `${n} spot${n === 1 ? "" : "s"}`;
@@ -28,4 +29,20 @@ export function scopeCaption(rows: Row[], scopeLong: string, headline: string): 
   const parts = [inn.length && `the ${list(inn)} would move into ${inn.length > 1 ? "playoff spots" : "a playoff spot"}`, out.length && `the ${list(out)} would drop out`].filter(Boolean);
   const s = parts.join(" and ");
   return `${lead} ${s[0].toUpperCase()}${s.slice(1)}.`;
+}
+
+const dayName = (iso: string) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric", timeZone: "UTC" });
+
+/** Caption for one night: the biggest move in the alternate table, then any playoff spot that changed hands. */
+export function nightCaption(r: NightReport, systemName: string): string {
+  const n = r.games.length;
+  const head = `${n} game${n === 1 ? "" : "s"} on ${dayName(r.date)}, scored ${systemName}:`;
+  const m = nightMovers(r.rows, 1)[0];
+  const lead = m
+    ? `the ${m.name} ${m.move > 0 ? "climbed" : "fell"} ${spots(Math.abs(m.move))} to ${ord(m.after)} in the league.`
+    : "nobody changed places in the league.";
+  const sw = nightSwaps(r.rows);
+  const parts = [sw.in.length && `the ${list(sw.in.map((t) => t.short))} moved into ${sw.in.length > 1 ? "playoff spots" : "a playoff spot"}`, sw.out.length && `the ${list(sw.out.map((t) => t.short))} dropped out`].filter(Boolean) as string[];
+  const po = parts.length ? ` ${parts.join(" and ").replace(/^./, (c) => c.toUpperCase())}.` : "";
+  return `${head} ${lead}${po}`;
 }

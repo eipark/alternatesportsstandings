@@ -64,15 +64,15 @@ export function SiteLink({ path, size = 20 }: { path: string; size?: number }) {
 }
 
 /** Team logo if we have one, else the team-colour bar. Logos are 3:2. */
-function Mark({ logo, color, h }: { logo?: string; color: string; h: number }) {
+export function Mark({ logo, color, h }: { logo?: string; color: string; h: number }) {
   // eslint-disable-next-line @next/next/no-img-element
   if (logo) return <img src={logo} width={Math.round(h * 1.5)} height={h} style={{ objectFit: "contain" }} alt="" />;
   return <div style={{ width: 10, height: h, background: color }} />;
 }
 
-const fmtDate = (iso: string) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+export const fmtDate = (iso: string) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
-function Delta({ d, size }: { d: number; size: number }) {
+export function Delta({ d, size }: { d: number; size: number }) {
   const color = d > 0 ? C.up : d < 0 ? C.down : C.flat;
   return (
     <div style={{ display: "flex", alignItems: "center", gap: size * 0.2, color, fontFamily: D, textTransform: "uppercase", fontWeight: 900, fontSize: (size) * K }}>
@@ -86,7 +86,7 @@ function Delta({ d, size }: { d: number; size: number }) {
   );
 }
 
-function Frame({ w, h, children, data, sys, path }: { w: number; h: number; children: React.ReactNode; data: LeagueData; sys: PointSystem; path: string }) {
+export function Frame({ w, h, children, data, sys, path }: { w: number; h: number; children: React.ReactNode; data: LeagueData; sys: PointSystem; path: string }) {
   const s = sys.w;
   return (
     <div style={{ width: w, height: h, display: "flex", flexDirection: "column", background: C.bg, color: C.ice, fontFamily: M, position: "relative" }}>
@@ -103,7 +103,7 @@ function Frame({ w, h, children, data, sys, path }: { w: number; h: number; chil
   );
 }
 
-function Title({ kicker, title, size }: { kicker: string; title: string; size: number }) {
+export function Title({ kicker, title, size }: { kicker: string; title: string; size: number }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", paddingTop: 56 }}>
       <div style={{ fontFamily: D, textTransform: "uppercase", fontWeight: 900, fontSize: (34) * K, color: C.hi }}>{kicker}</div>

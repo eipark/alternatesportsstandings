@@ -1,6 +1,7 @@
 import type { LeagueData, LeagueDef, Team } from "../types";
 import { sortBy } from "../standings";
 import snapshot from "./nhl-snapshot.json";
+import { prevDay, type End, type NightData, type NightGame } from "../night";
 
 const API = "https://api-web.nhle.com/v1/standings/now";
 const logoUrl = (ab: string, v: "light" | "dark") => `https://assets.nhle.com/logos/nhl/svg/${ab}_${v}.svg`;
@@ -90,4 +91,54 @@ export const NHL: LeagueDef = {
     return inn;
   },
   load,
+  night: (date) => night(date),
 };
+
+const FINAL = new Set(["OFF", "FINAL"]);
+
+/** Parse a day from api-web.nhle.com /v1/score/{date}: regular-season games only. */
+export function gamesFromScore(json: any): { games: NightGame[]; done: boolean } {
+  const reg = ((json.games ?? []) as any[]).filter((g) => g.gameType === 2 && g.gameScheduleState === "OK");
+  const games = reg.filter((g) => FINAL.has(g.gameState)).map((g) => ({
+    id: g.id,
+    away: g.awayTeam.abbrev,
+    home: g.homeTeam.abbrev,
+    as: g.awayTeam.score,
+    hs: g.homeTeam.score,
+    end: (["OT", "SO"].includes(g.gameOutcome?.lastPeriodType) ? g.gameOutcome.lastPeriodType : "REG") as End,
+  }));
+  return { games, done: reg.length > 0 && games.length === reg.length };
+}
+
+async function getJson(path: string, revalidate: number) {
+  const res = await fetch(`https://api-web.nhle.com/v1/${path}`, { next: { revalidate }, signal: AbortSignal.timeout(6000) });
+  if (!res.ok) throw new Error(`NHL API ${path} ${res.status}`);
+  return res.json();
+}
+
+/** The latest day whose regular-season games are all final, or the given day. Looks back up to two weeks. */
+async function night(date?: string): Promise<NightData | null> {
+  try {
+    let day: string | undefined = date;
+    let found: { games: NightGame[]; done: boolean } | null = null;
+    if (date) {
+      found = gamesFromScore(await getJson(`score/${date}`, 3600));
+    } else {
+      let json = await getJson("score/now", 600);
+      for (let i = 0; i < 14; i++) {
+        const g = gamesFromScore(json);
+        if (g.done) { day = json.currentDate; found = g; break; }
+        if (!json.prevDate) break;
+        json = await getJson(`score/${json.prevDate}`, 3600);
+      }
+    }
+    if (!day || !found?.done) return null;
+    const st = await getJson(`standings/${prevDay(day)}`, 3600);
+    const before = ((st.standings ?? []) as any[]).map(fromApi);
+    if (before.length < 30) return null;
+    return { date: day, games: found.games, before };
+  } catch (e) {
+    console.warn("No last-night data:", e);
+    return null;
+  }
+}
