@@ -22,6 +22,8 @@ Hosted on Netlify (https://alternatesportsstandings.netlify.app), which builds a
 | `/nhl/3-2-1-0/team/nyr` | One team |
 | `/nhl/4-2-1-0` | Any custom system: `rw-otw-otl-rl`, each 0–9 |
 | `/nhl/3-2-1-0-1-1` | Six numbers add separate shootout win/loss values |
+| `/nhl/3-2-1-0/last-night` | Who moved in the alternate table after the latest finished slate. Add `/2026-12-03` for a fixed night (what share links use). |
+| `/api/night/nhl/3-2-1-0/2026-12-03/post.png` | That night's share image: `og` (1200×630) or `post` (1080×1350); `-dl` downloads. |
 | `/api/card/nhl/3-2-1-0/league?format=og` | Share image. `format` = `og` (1200×630), `post` (1080×1350; full league is 1080×1920), `story`. Add `download=1` to download. |
 
 Every page sets `og:image` / `twitter:image` to its own card, so links unfurl with a picture on X, iMessage, Slack, Discord, etc.

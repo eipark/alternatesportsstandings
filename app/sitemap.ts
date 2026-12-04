@@ -3,6 +3,7 @@ import { LEAGUES } from "@/lib/leagues";
 import { abs } from "@/lib/seo";
 import { PRESETS } from "@/lib/systems";
 import { viewPath } from "@/lib/view";
+import { nightPath } from "@/lib/night";
 import { ERAS, PLAYOFF_TEAMS, otPath, type EraId } from "@/lib/otPlayoffs";
 
 export const revalidate = 3600;
@@ -16,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     out.push({ url: abs(`/${league.id}`), lastModified, changeFrequency: "daily", priority: 1 });
     for (const p of PRESETS) {
       for (const sc of league.scopes) out.push({ url: abs(viewPath(league.id, p.slug, { kind: "scope", scope: sc.id })), lastModified, changeFrequency: "daily", priority: sc.id === "league" ? 0.9 : 0.7 });
+      if (league.night) out.push({ url: abs(nightPath(league.id, p.slug)), lastModified, changeFrequency: "daily", priority: 0.8 });
       for (const t of data.teams) out.push({ url: abs(viewPath(league.id, p.slug, { kind: "team", team: t.ab })), lastModified, changeFrequency: "daily", priority: 0.8 });
     }
   }

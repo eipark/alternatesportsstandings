@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { resolve, viewPath, cardPath } from "@/lib/view";
+import { nightPath } from "@/lib/night";
 import { PRESETS } from "@/lib/systems";
 import { movers, ord, playoffSwaps, standings, type Row } from "@/lib/standings";
 import { SystemPicker } from "@/components/SystemPicker";
@@ -116,6 +117,7 @@ export default async function Page({ params }: Props) {
             {league.scopes.map((sc) => (
               <Link key={sc.id} aria-current={view.kind === "scope" && view.scope === sc.id ? "page" : undefined} href={viewPath(league.id, system.slug, { kind: "scope", scope: sc.id })} scroll={false}>{sc.name}</Link>
             ))}
+            {league.night && <Link href={nightPath(league.id, system.slug)}>Last night</Link>}
             {league.id === "nhl" && <Link className="tab-insight" href="/nhl/insights/ot-wins">OT wins →</Link>}
           </nav>
             <ShareBar path={path} caption={cap} imagePath={cardPath(league.id, system.slug, view, "post", false, imageVersion(data.asOf))} downloadPath={cardPath(league.id, system.slug, view, "post", true, imageVersion(data.asOf))} />
