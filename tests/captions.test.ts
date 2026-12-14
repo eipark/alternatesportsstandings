@@ -3,6 +3,7 @@ import { NHL } from "@/lib/leagues/nhl";
 import { parseSystem } from "@/lib/systems";
 import { standings } from "@/lib/standings";
 import { scopeCaption, teamCaption } from "@/lib/captions";
+import { NHL_X } from "@/lib/handles";
 import type { LeagueData, Team } from "@/lib/types";
 import snapshot from "@/lib/leagues/nhl-snapshot.json";
 
@@ -40,5 +41,16 @@ describe("scope captions", () => {
   });
   it("fits in a post with a link", () => {
     for (const s of NHL.scopes) expect(scopeCaption(standings(data, w, s.id), s.long, "If the NHL went 3-2-1-0").length + 30).toBeLessThanOrEqual(280);
+  });
+});
+
+describe("tagged share captions", () => {
+  it("uses X handles instead of spelled-out names", () => {
+    expect(teamCaption(team("NYR"), "If the NHL went 3-2-1-0", { tag: true })).toMatch(/^If the NHL went 3-2-1-0, @NYRangers would have /);
+    expect(scopeCaption(league, "NHL", "If the NHL went 3-2-1-0", { tag: true })).toBe("If the NHL went 3-2-1-0, @NYRangers would climb 4 spots in the NHL (18th → 14th). @NYRangers and @AnaheimDucks would move into playoff spots and @NYIslanders and @SeattleKraken would drop out.");
+  });
+  it("has a handle for every NHL team and still fits in a post", () => {
+    for (const t of league) expect(NHL_X[t.ab], t.ab).toBeTruthy();
+    for (const s of NHL.scopes) expect(scopeCaption(standings(data, w, s.id), s.long, "If the NHL went 3-2-1-0", { tag: true }).length + 30).toBeLessThanOrEqual(280);
   });
 });

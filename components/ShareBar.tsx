@@ -1,6 +1,7 @@
 "use client";
 import { useState, type ReactNode } from "react";
 import { track } from "@/lib/analytics/track";
+import { SITE_X } from "@/lib/handles";
 
 /* 24px line icons (stroke = currentColor). */
 const I = {
@@ -55,7 +56,7 @@ export function ShareBar({ path, caption, imagePath, downloadPath }: { path: str
       <a className="ic" href={downloadPath} onClick={() => track("download_image")} aria-label="Download image" title="Download image"><Icon d={I.download} /></a>
       <button className="ic desk" onClick={copyImage} aria-label="Copy image" title="Copy image"><Icon d={I.image} /></button>
       <button className="ic desk" onClick={() => { copy(url(), "Link copied"); track("copy_link"); }} aria-label="Copy link" title="Copy link"><Icon d={I.link} /></button>
-      <a className="ic x" href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(caption)}`} target="_blank" rel="noopener noreferrer" aria-label="Post on X" title="Post on X" onClick={(e) => { e.currentTarget.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(caption)}&url=${encodeURIComponent(url())}`; track("post_x"); }}><XLogo /></a>
+      <a className="ic x" href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(caption)}&via=${SITE_X}`} target="_blank" rel="noopener noreferrer" aria-label="Post on X" title="Post on X" onClick={(e) => { e.currentTarget.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(caption)}&url=${encodeURIComponent(url())}&via=${SITE_X}`; track("post_x"); }}><XLogo /></a>
       <span className="status" role="status">{msg}</span>
     </div>
   );

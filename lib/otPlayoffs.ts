@@ -1,3 +1,4 @@
+import { xHandle } from "./handles";
 import { cardTail } from "./cardUrl";
 /* "Are OT/SO wins fool's gold?" analysis: NHL regular seasons 2005-06..2025-26 (2019-20 excluded)
    joined to every playoff series 2006..2026. Raw data + provenance in lib/data/ot-playoffs/. */
@@ -104,8 +105,10 @@ export function verdict(era: EraId) {
   return { lead: "The thesis held in the shootout era and broke in the 3-on-3 era.", text: `Across all 300 series, five extra regulation wins move a team to ${e.rw[0]}% in a series and five extra OT/SO wins to ${e.xw[0]}%, but nearly all of that gap comes from 2006 to 2015.` };
 }
 
-export function teamCaption(t: TeamSeason) {
-  return `The ${seasonLabel(t.year)} ${t.name}: ${t.pts} points (${ord(t.ptsRank)} in the NHL), ${pct(t.share)} of wins in OT or a shootout, ${ord(t.rwRank)} in regulation wins. Playoffs: ${RESULTS[t.roundsWon].toLowerCase()}. #NHL`;
+/** With `tag`, a current franchise is named by its X handle (for share text). */
+export function teamCaption(t: TeamSeason, tag = false) {
+  const h = tag ? xHandle(t.team) : undefined;
+  return `The ${seasonLabel(t.year)} ${h ?? t.name}: ${t.pts} points (${ord(t.ptsRank)} in the NHL), ${pct(t.share)} of wins in OT or a shootout, ${ord(t.rwRank)} in regulation wins. Playoffs: ${RESULTS[t.roundsWon].toLowerCase()}. #NHL`;
 }
 export const VERDICT_CAPTION = `Were NHL overtime wins fool's gold? In the shootout era (2006-15), 5 extra regulation wins took a team to ${EFFECTS.so.rw[0]}% in a playoff series, 5 extra OT/SO wins only ${EFFECTS.so.xw[0]}%. Since 3-on-3 OT: ${EFFECTS["3v3"].rw[0]}% vs ${EFFECTS["3v3"].xw[0]}%. #NHL`;
 
