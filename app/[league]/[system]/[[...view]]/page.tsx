@@ -1,3 +1,4 @@
+import { SITE_X } from "@/lib/handles";
 import { imageVersion } from "@/lib/brand";
 import { Brand } from "@/components/Brand";
 import type { Metadata } from "next";
@@ -49,7 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Custom point systems are an endless URL space: let crawlers follow links but not index them.
     robots: isIndexable(r.system) ? undefined : { index: false, follow: true },
     openGraph: { title, description, url: path, type: "website", siteName: "Alternate Sports Standings", images: [{ url: image, width: 1200, height: 630 }] },
-    twitter: { card: "summary_large_image", title, description, images: [image] },
+    twitter: { card: "summary_large_image", site: `@${SITE_X}`, title, description, images: [image] },
   };
 }
 
@@ -84,7 +85,7 @@ export default async function Page({ params }: Props) {
     return { p, href: viewPath(league.id, p.slug, view), r };
   });
   const rivals = team ? all!.filter((t) => t.div === team.div && t.ab !== team.ab) : [];
-  let cap = team ? teamCaption(team, system.headline) : scopeCaption(rows, league.scopes.find((x) => x.id === scopeId)!.long, system.headline);
+  let cap = team ? teamCaption(team, system.headline, { tag: true }) : scopeCaption(rows, league.scopes.find((x) => x.id === scopeId)!.long, system.headline, { tag: true });
   cap += ` #NHL`;
 
   return (

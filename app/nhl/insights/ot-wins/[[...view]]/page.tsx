@@ -1,3 +1,4 @@
+import { SITE_X } from "@/lib/handles";
 import { imageVersion } from "@/lib/brand";
 import { Brand } from "@/components/Brand";
 import type { Metadata } from "next";
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title, description,
     alternates: { canonical },
     openGraph: { title, description, images: [{ url: image, width: 1200, height: 630 }] },
-    twitter: { card: "summary_large_image", title, description, images: [image] },
+    twitter: { card: "summary_large_image", site: `@${SITE_X}`, title, description, images: [image] },
   };
 }
 
@@ -96,7 +97,7 @@ export default async function Page({ params }: Props) {
             </nav>
           </div>
           <p className="verdict"><b>{vd.lead}</b> {vd.text}</p>
-          <ShareBar path={path} caption={team ? teamCaption(team) : VERDICT_CAPTION} imagePath={otCardPath({ team }, "post", false, imageVersion())} downloadPath={otCardPath({ team }, "post", true, imageVersion())} />
+          <ShareBar path={path} caption={team ? teamCaption(team, true) : VERDICT_CAPTION} imagePath={otCardPath({ team }, "post", false, imageVersion())} downloadPath={otCardPath({ team }, "post", true, imageVersion())} />
         </div>
       </header>
 

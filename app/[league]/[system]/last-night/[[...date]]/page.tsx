@@ -1,3 +1,4 @@
+import { SITE_X } from "@/lib/handles";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // The dated permalinks repeat the daily page: keep them out of the index.
     robots: fixed || !isIndexable(system) ? { index: false, follow: true } : undefined,
     openGraph: { title, description, url: path, type: "website", siteName: "Alternate Sports Standings", images: [{ url: image, width: 1200, height: 630 }] },
-    twitter: { card: "summary_large_image", title, description, images: [image] },
+    twitter: { card: "summary_large_image", site: `@${SITE_X}`, title, description, images: [image] },
   };
 }
 
@@ -84,7 +85,7 @@ export default async function Page({ params }: Props) {
             {r && (
               <ShareBar
                 path={nightPath(league.id, system.slug, r.date)}
-                caption={`${nightCaption(r, system.name)} #NHL`}
+                caption={`${nightCaption(r, system.name, { tag: true })} #NHL`}
                 imagePath={nightCardPath(league.id, system.slug, r.date, "post", false, imageVersion(r.date))}
                 downloadPath={nightCardPath(league.id, system.slug, r.date, "post", true, imageVersion(r.date))}
               />
